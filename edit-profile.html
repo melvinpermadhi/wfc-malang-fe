@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Profile — NGOPI.MLG</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --fd:'Bebas Neue',sans-serif;
+  --fb:'Space Grotesk',sans-serif;
+  --fm:'DM Mono',monospace;
+  --r:16px;--rs:10px;--tr:0.25s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0A0A0B;--bg2:#111114;--bg3:#1A1A1F;--bg4:#242429;
+  --brd:#2A2A30;--tx:#F0F0F5;--tx2:#888896;--tx3:#555560;
+  --sh:rgba(0,0,0,.6);
+  --accent:#CDFF47;--accent2:#FF3B5C;--accent3:#00E5FF;
+}
+[data-theme="light"]{
+  --bg:#FAF9F6;--bg2:#F2F1EE;--bg3:#E8E6E1;--bg4:#DDD9D2;
+  --brd:#C8C4BC;--tx:#18181A;--tx2:#4A4A52;--tx3:#8A8880;
+  --sh:rgba(0,0,0,.10);
+  --accent:#6BBF00;--accent2:#E02040;--accent3:#007BB5;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;transition:background var(--tr),color var(--tr)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* ── LOGO ── */
+.logo-mark{width:30px;height:30px;background:var(--accent);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;vertical-align:middle}
+.logo-mark svg{width:17px;height:17px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:var(--bg);border-bottom:1px solid var(--brd);backdrop-filter:blur(20px)}
+.nav-logo{font-family:var(--fd);font-size:24px;letter-spacing:2px;color:var(--tx);display:flex;align-items:center;gap:8px;text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-logo em{font-family:var(--fd);font-style:normal;font-size:12px;color:var(--tx3);letter-spacing:3px;align-self:flex-end;padding-bottom:2px}
+.nav-back{font-family:var(--fm);font-size:11px;background:var(--bg3);color:var(--tx2);border:1px solid var(--brd);border-radius:100px;padding:7px 16px;cursor:pointer;letter-spacing:.5px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all var(--tr)}
+.nav-back:hover{background:var(--bg4);color:var(--tx);border-color:var(--tx3)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.theme-toggle{width:36px;height:36px;border-radius:50%;background:var(--bg3);border:1px solid var(--brd);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all var(--tr)}
+.theme-toggle:hover{background:var(--accent);border-color:var(--accent);transform:rotate(30deg)}
+
+/* ── PAGE LAYOUT ── */
+.page{max-width:840px;margin:0 auto;padding:96px 24px 80px}
+
+/* ── PAGE HEADER ── */
+.page-header{margin-bottom:40px;animation:slideDown .5s ease both}
+.page-eyebrow{font-family:var(--fm);font-size:10px;letter-spacing:4px;color:var(--tx3);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.page-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent)}
+.page-title{font-family:var(--fd);font-size:clamp(48px,8vw,80px);letter-spacing:-1px;line-height:.95;color:var(--tx)}
+.page-title span{color:var(--accent)}
+.page-sub{font-family:var(--fm);font-size:12px;color:var(--tx3);letter-spacing:1px;margin-top:12px}
+
+/* ── AVATAR SECTION ── */
+.avatar-section{display:flex;align-items:center;gap:28px;background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);padding:28px 32px;margin-bottom:28px;position:relative;overflow:hidden;animation:fadeUp .5s .05s ease both}
+.avatar-section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent3),var(--accent2))}
+.avatar-wrap{position:relative;flex-shrink:0}
+.avatar{width:88px;height:88px;border-radius:50%;background:var(--bg3);border:3px solid var(--brd);overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:38px;color:var(--accent);letter-spacing:0;transition:border-color var(--tr)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:none}
+.avatar-edit{position:absolute;bottom:0;right:0;width:28px;height:28px;background:var(--accent);border-radius:50%;border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--tr);font-size:13px}
+.avatar-edit:hover{transform:scale(1.15);box-shadow:0 0 0 3px rgba(205,255,71,.3)}
+.avatar-input{display:none}
+.avatar-info{flex:1}
+.avatar-name{font-family:var(--fd);font-size:28px;letter-spacing:.5px;margin-bottom:4px}
+.avatar-role{font-family:var(--fm);font-size:11px;color:var(--tx3);letter-spacing:2px}
+.avatar-stats{display:flex;gap:24px;margin-top:14px}
+.a-stat{text-align:center}
+.a-stat-num{font-family:var(--fd);font-size:22px;color:var(--accent);line-height:1}
+.a-stat-lbl{font-family:var(--fm);font-size:9px;color:var(--tx3);letter-spacing:1.5px;margin-top:2px}
+.avatar-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(205,255,71,.1);border:1px solid rgba(205,255,71,.3);border-radius:100px;padding:5px 12px;font-family:var(--fm);font-size:10px;color:var(--accent);letter-spacing:.5px;margin-top:12px}
+
+/* ── FORM CARD ── */
+.form-card{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);margin-bottom:20px;overflow:hidden;animation:fadeUp .5s ease both}
+.form-card:nth-child(2){animation-delay:.08s}
+.form-card:nth-child(3){animation-delay:.13s}
+.form-card:nth-child(4){animation-delay:.18s}
+.form-card:nth-child(5){animation-delay:.23s}
+.card-head{padding:20px 28px 16px;border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:12px}
+.card-head-icon{width:34px;height:34px;background:var(--bg3);border:1px solid var(--brd);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.card-head-title{font-family:var(--fd);font-size:20px;letter-spacing:.5px}
+.card-head-sub{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:1px;margin-top:1px}
+.card-body{padding:24px 28px}
+
+/* ── FORM ELEMENTS ── */
+.form-grid{display:grid;gap:18px}
+.form-grid-2{grid-template-columns:1fr 1fr}
+.form-group{display:flex;flex-direction:column;gap:7px}
+.flbl{font-family:var(--fm);font-size:10px;letter-spacing:2.5px;color:var(--tx3);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.flbl-req{color:var(--accent);font-size:13px;line-height:1}
+.finput,.fsel,.ftextarea{width:100%;background:var(--bg3);border:1px solid var(--brd);border-radius:var(--rs);padding:12px 16px;color:var(--tx);font-family:var(--fb);font-size:14px;outline:none;transition:border-color var(--tr),box-shadow var(--tr),background var(--tr);-webkit-appearance:none}
+.finput:hover,.fsel:hover,.ftextarea:hover{border-color:var(--tx3)}
+.finput:focus,.fsel:focus,.ftextarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(205,255,71,.1);background:var(--bg4)}
+.finput::placeholder,.ftextarea::placeholder{color:var(--tx3)}
+.ftextarea{resize:vertical;min-height:90px;line-height:1.6}
+.finput-prefix{display:flex;align-items:center;border:1px solid var(--brd);border-radius:var(--rs);overflow:hidden;transition:border-color var(--tr),box-shadow var(--tr);background:var(--bg3)}
+.finput-prefix:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(205,255,71,.1)}
+.finput-prefix:focus-within{background:var(--bg4)}
+.prefix-tag{font-family:var(--fm);font-size:12px;color:var(--tx3);padding:12px 14px;border-right:1px solid var(--brd);background:var(--bg4);white-space:nowrap;flex-shrink:0}
+.finput-prefix input{flex:1;background:transparent;border:none;outline:none;padding:12px 16px;color:var(--tx);font-family:var(--fb);font-size:14px}
+.finput-prefix input::placeholder{color:var(--tx3)}
+.fhint{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:.3px}
+.fhint.error{color:var(--accent2)}
+.fhint.success{color:var(--accent)}
+.char-count{font-family:var(--fm);font-size:10px;color:var(--tx3);text-align:right;margin-top:4px;transition:color var(--tr)}
+.char-count.warn{color:var(--accent2)}
+
+/* ── RADIO TILES ── */
+.radio-tiles{display:grid;gap:10px}
+.radio-tiles-3{grid-template-columns:repeat(3,1fr)}
+.radio-tiles-2{grid-template-columns:repeat(2,1fr)}
+.rtile{position:relative;cursor:pointer}
+.rtile input[type="radio"]{position:absolute;opacity:0;width:0;height:0}
+.rtile-inner{border:1px solid var(--brd);border-radius:var(--rs);padding:14px 16px;background:var(--bg3);transition:all var(--tr);display:flex;align-items:center;gap:10px}
+.rtile input:checked ~ .rtile-inner{border-color:var(--accent);background:rgba(205,255,71,.06);box-shadow:inset 0 0 0 1px var(--accent)}
+.rtile:hover .rtile-inner{border-color:var(--tx3)}
+.rtile-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--brd);flex-shrink:0;transition:all var(--tr);display:flex;align-items:center;justify-content:center}
+.rtile input:checked ~ .rtile-inner .rtile-dot{border-color:var(--accent);background:var(--accent)}
+.rtile input:checked ~ .rtile-inner .rtile-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:#000}
+.rtile-label{font-family:var(--fm);font-size:12px;color:var(--tx2);letter-spacing:.3px;line-height:1.3}
+.rtile-label strong{display:block;color:var(--tx);font-size:13px;font-weight:600;margin-bottom:1px}
+.rtile input:checked ~ .rtile-inner .rtile-label{color:var(--accent)}
+.rtile input:checked ~ .rtile-inner .rtile-label strong{color:var(--accent)}
+
+/* ── TOGGLE SWITCH ── */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--brd)}
+.toggle-row:last-child{border-bottom:none;padding-bottom:0}
+.toggle-left{display:flex;align-items:center;gap:12px}
+.toggle-icon{font-size:20px;width:28px;text-align:center}
+.toggle-text strong{display:block;font-size:14px;font-weight:500;margin-bottom:2px}
+.toggle-text span{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:.3px}
+.tswitch{width:46px;height:26px;border-radius:13px;background:var(--bg4);border:1px solid var(--brd);position:relative;cursor:pointer;transition:background .25s,border-color .25s;flex-shrink:0}
+.tswitch-knob{position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:var(--tx3);transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.tswitch.on{background:rgba(205,255,71,.2);border-color:var(--accent)}
+.tswitch.on .tswitch-knob{left:24px;background:var(--accent)}
+
+/* ── WFC PREFERENCES ── */
+.pref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.pref-chip{position:relative;cursor:pointer}
+.pref-chip input{position:absolute;opacity:0;width:0;height:0}
+.pref-chip-inner{border:1px solid var(--brd);border-radius:100px;padding:9px 16px;background:var(--bg3);font-family:var(--fm);font-size:11px;color:var(--tx2);letter-spacing:.3px;transition:all var(--tr);text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.pref-chip input:checked ~ .pref-chip-inner{background:rgba(205,255,71,.1);border-color:rgba(205,255,71,.5);color:var(--accent)}
+.pref-chip:hover .pref-chip-inner{border-color:var(--tx3);color:var(--tx)}
+
+/* ── DANGER ZONE ── */
+.danger-card{background:rgba(255,59,92,.05);border:1px solid rgba(255,59,92,.2);border-radius:var(--r);overflow:hidden;margin-bottom:20px;animation:fadeUp .5s .28s ease both}
+.danger-card .card-head{border-bottom-color:rgba(255,59,92,.2)}
+.danger-card .card-head-icon{background:rgba(255,59,92,.1);border-color:rgba(255,59,92,.2)}
+.danger-item{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid rgba(255,59,92,.1);gap:16px;flex-wrap:wrap}
+.danger-item:last-child{border-bottom:none}
+.danger-info strong{display:block;font-size:14px;font-weight:600;color:var(--tx);margin-bottom:3px}
+.danger-info p{font-family:var(--fm);font-size:11px;color:var(--tx3);letter-spacing:.3px;line-height:1.5}
+.btn-danger{font-family:var(--fm);font-size:11px;letter-spacing:.5px;background:transparent;color:var(--accent2);border:1px solid rgba(255,59,92,.35);border-radius:var(--rs);padding:9px 18px;cursor:pointer;transition:all var(--tr);white-space:nowrap}
+.btn-danger:hover{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+
+/* ── FOOTER ACTIONS ── */
+.form-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-top:24px;border-top:1px solid var(--brd);margin-top:8px;animation:fadeUp .5s .3s ease both}
+.btn-cancel{font-family:var(--fm);font-size:12px;letter-spacing:.5px;background:var(--bg3);color:var(--tx2);border:1px solid var(--brd);border-radius:var(--rs);padding:12px 24px;cursor:pointer;transition:all var(--tr);text-decoration:none;display:inline-flex;align-items:center}
+.btn-cancel:hover{border-color:var(--tx3);color:var(--tx)}
+.btn-save{font-family:var(--fd);font-size:18px;letter-spacing:2px;background:var(--accent);color:#000;border:none;border-radius:var(--rs);padding:12px 36px;cursor:pointer;transition:all var(--tr);display:inline-flex;align-items:center;gap:8px}
+.btn-save:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(205,255,71,.35)}
+.btn-save:active{transform:translateY(0)}
+.btn-save.saving{opacity:.7;pointer-events:none}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:900;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--rs);padding:14px 20px;display:flex;align-items:center;gap:10px;font-family:var(--fm);font-size:13px;color:var(--tx);box-shadow:0 8px 32px var(--sh);transform:translateX(120%);transition:transform .4s cubic-bezier(.4,0,.2,1);max-width:320px;pointer-events:all}
+.toast.show{transform:translateX(0)}
+.toast.toast-success{border-color:rgba(205,255,71,.3)}
+.toast.toast-error{border-color:rgba(255,59,92,.3)}
+
+/* ── PROGRESS BAR ── */
+.profile-completeness{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);padding:20px 28px;margin-bottom:28px;animation:fadeUp .5s .02s ease both;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pc-label{font-family:var(--fm);font-size:10px;letter-spacing:2px;color:var(--tx3);text-transform:uppercase;white-space:nowrap}
+.pc-bar-wrap{flex:1;min-width:120px;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.pc-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent3));transition:width .8s cubic-bezier(.4,0,.2,1)}
+.pc-pct{font-family:var(--fd);font-size:22px;color:var(--accent);flex-shrink:0;line-height:1}
+.pc-tip{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:.5px;flex-shrink:0}
+
+/* ── CONFIRM MODAL ── */
+.modal-overlay{position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity var(--tr)}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal-box{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);padding:32px;max-width:400px;width:100%;transform:translateY(20px) scale(.97);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.modal-overlay.active .modal-box{transform:translateY(0) scale(1)}
+.modal-icon{font-size:36px;margin-bottom:16px}
+.modal-title{font-family:var(--fd);font-size:28px;letter-spacing:.5px;margin-bottom:8px}
+.modal-desc{font-family:var(--fm);font-size:12px;color:var(--tx3);letter-spacing:.3px;line-height:1.6}
+.modal-btns{display:flex;gap:10px;margin-top:24px}
+.modal-btns button{flex:1;padding:12px;border-radius:var(--rs);cursor:pointer;font-family:var(--fm);font-size:12px;letter-spacing:.5px;transition:all var(--tr);border:1px solid var(--brd)}
+.modal-btns .btn-cancel-m{background:var(--bg3);color:var(--tx2)}
+.modal-btns .btn-cancel-m:hover{border-color:var(--tx3);color:var(--tx)}
+.modal-btns .btn-confirm-danger{background:var(--accent2);color:#fff;border-color:var(--accent2);font-weight:600}
+.modal-btns .btn-confirm-danger:hover{box-shadow:0 6px 20px rgba(255,59,92,.4);transform:translateY(-1px)}
+
+/* ── ANIMATIONS ── */
+@keyframes slideDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:10px 16px}
+  .nav-logo em{display:none}
+  .page{padding:80px 16px 60px}
+  .page-title{font-size:52px}
+  .form-grid-2{grid-template-columns:1fr}
+  .radio-tiles-3{grid-template-columns:repeat(2,1fr)}
+  .avatar-section{flex-direction:column;align-items:flex-start;gap:20px;padding:22px 20px}
+  .avatar-stats{gap:16px}
+  .card-head{padding:16px 20px 12px}
+  .card-body{padding:18px 20px}
+  .danger-item{flex-direction:column;align-items:flex-start}
+  .btn-danger{width:100%;justify-content:center;text-align:center}
+  .form-actions{flex-direction:column-reverse;gap:10px}
+  .btn-save,.btn-cancel{width:100%;justify-content:center;text-align:center}
+  .profile-completeness{padding:16px 20px;gap:14px}
+}
+@media(max-width:480px){
+  .radio-tiles-3{grid-template-columns:1fr}
+  .avatar{width:72px;height:72px;font-size:30px}
+  .page-title{font-size:42px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="ngopi-malang.html" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 8h16v3a8 8 0 01-16 0V8z" fill="#000"/>
+        <path d="M17 8.5h2.5a2.5 2.5 0 010 5H17" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+        <rect x="7" y="18" width="10" height="1.5" rx=".75" fill="#000"/>
+        <path d="M9 5c0-1.5 2-2 2-1s2-.5 2-2" stroke="#000" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    NGOPI<span>.</span>MLG<em>MALANG CITY</em>
+  </a>
+  <div class="nav-actions">
+    <a href="profile.html" class="nav-back">← Kembali ke Profil</a>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-eyebrow">NGOPI.MLG</div>
+    <h1 class="page-title">EDIT<br><span>PROFIL</span></h1>
+    <p class="page-sub">// UPDATE DATA KAMU — SEMUA FIELD OPTIONAL KECUALI USERNAME</p>
+  </div>
+
+  <!-- PROFILE COMPLETENESS -->
+  <div class="profile-completeness" id="completenessBar">
+    <div class="pc-label">Kelengkapan Profil</div>
+    <div class="pc-bar-wrap"><div class="pc-bar" id="pcBar" style="width:60%"></div></div>
+    <div class="pc-pct" id="pcPct">60%</div>
+    <div class="pc-tip" id="pcTip">// Tambahkan bio & media sosial</div>
+  </div>
+
+  <!-- AVATAR -->
+  <div class="avatar-section">
+    <div class="avatar-wrap">
+      <div class="avatar" id="avatarDisplay">AK</div>
+      <label class="avatar-edit" for="avatarInput" title="Ganti foto">✏️</label>
+      <input type="file" id="avatarInput" class="avatar-input" accept="image/*" onchange="handleAvatarChange(this)">
+    </div>
+    <div class="avatar-info">
+      <div class="avatar-name" id="previewName">Arif Kurniawan</div>
+      <div class="avatar-role">// MEMBER NGOPI.MLG</div>
+      <div class="avatar-stats">
+        <div class="a-stat"><div class="a-stat-num">12</div><div class="a-stat-lbl">REVIEW</div></div>
+        <div class="a-stat"><div class="a-stat-num">38</div><div class="a-stat-lbl">SPEEDTEST</div></div>
+        <div class="a-stat"><div class="a-stat-num">5</div><div class="a-stat-lbl">FAVORIT</div></div>
+      </div>
+      <div class="avatar-badge">✓ Member Terverifikasi</div>
+    </div>
+  </div>
+
+  <!-- INFORMASI DASAR -->
+  <div class="form-card">
+    <div class="card-head">
+      <div class="card-head-icon">👤</div>
+      <div>
+        <div class="card-head-title">INFORMASI DASAR</div>
+        <div class="card-head-sub">// NAMA, USERNAME, DAN BIO</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label class="flbl">Nama Depan <span class="flbl-req">*</span></label>
+            <input type="text" class="finput" id="fname" value="Arif" placeholder="Nama depan" oninput="onFieldChange()">
+          </div>
+          <div class="form-group">
+            <label class="flbl">Nama Belakang</label>
+            <input type="text" class="finput" id="lname" value="Kurniawan" placeholder="Nama belakang" oninput="onFieldChange()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="flbl">Username <span class="flbl-req">*</span></label>
+          <div class="finput-prefix" id="usernameWrap">
+            <span class="prefix-tag">@</span>
+            <input type="text" id="username" value="arifk_mlg" placeholder="username" oninput="checkUsername(this.value)">
+          </div>
+          <div class="fhint" id="usernameHint">// ngopi.mlg/u/arifk_mlg</div>
+        </div>
+
+        <div class="form-group">
+          <label class="flbl">Bio</label>
+          <textarea class="ftextarea" id="bio" maxlength="160" placeholder="Ceritain dikit tentang diri kamu — WFC setup, kafe favorit, dll..." oninput="countChars(this,'bioCount',160);onFieldChange()">Remote worker & coffee addict. Kerja dari kafe tiap hari. Penghuni tetap Ruang Karya Co. ☕</textarea>
+          <div class="char-count" id="bioCount">89 / 160</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTAK & LOKASI -->
+  <div class="form-card">
+    <div class="card-head">
+      <div class="card-head-icon">📍</div>
+      <div>
+        <div class="card-head-title">KONTAK & LOKASI</div>
+        <div class="card-head-sub">// INFO KONTAK DAN AREA WFC FAVORIT</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label class="flbl">Email</label>
+          <input type="email" class="finput" id="email" value="arif@email.com" placeholder="email@contoh.com" oninput="onFieldChange()">
+          <div class="fhint">// Tidak ditampilkan ke publik</div>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label class="flbl">Kota</label>
+            <input type="text" class="finput" id="city" value="Malang" placeholder="cth: Malang" oninput="onFieldChange()">
+          </div>
+          <div class="form-group">
+            <label class="flbl">Area WFC Favorit</label>
+            <select class="fsel" id="area" onchange="onFieldChange()">
+              <option value="">— Pilih area —</option>
+              <option value="Ijen" selected>Ijen</option>
+              <option value="Suhat">Suhat</option>
+              <option value="Klojen">Klojen</option>
+              <option value="Dau">Dau</option>
+              <option value="Sigura-gura">Sigura-gura</option>
+              <option value="Dinoyo">Dinoyo</option>
+              <option value="Semua Area">Semua Area</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MEDIA SOSIAL -->
+  <div class="form-card">
+    <div class="card-head">
+      <div class="card-head-icon">📱</div>
+      <div>
+        <div class="card-head-title">MEDIA SOSIAL</div>
+        <div class="card-head-sub">// LINK KE PROFIL KAMU</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label class="flbl">Instagram</label>
+          <div class="finput-prefix">
+            <span class="prefix-tag">instagram.com/</span>
+            <input type="text" id="ig" value="arifkurniawan_" placeholder="username" oninput="onFieldChange()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="flbl">TikTok</label>
+          <div class="finput-prefix">
+            <span class="prefix-tag">tiktok.com/@</span>
+            <input type="text" id="tt" placeholder="username" oninput="onFieldChange()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="flbl">Twitter / X</label>
+          <div class="finput-prefix">
+            <span class="prefix-tag">x.com/</span>
+            <input type="text" id="tw" placeholder="username" oninput="onFieldChange()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="flbl">Website / Portfolio</label>
+          <div class="finput-prefix">
+            <span class="prefix-tag">https://</span>
+            <input type="text" id="web" placeholder="websitekamu.com" oninput="onFieldChange()">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PREFERENSI WFC -->
+  <div class="form-card">
+    <div class="card-head">
+      <div class="card-head-icon">☕</div>
+      <div>
+        <div class="card-head-title">PREFERENSI WFC</div>
+        <div class="card-head-sub">// SETUP & KEBIASAAN KERJA KAMU</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+
+        <!-- Work style -->
+        <div class="form-group">
+          <label class="flbl">Tipe Pekerjaan</label>
+          <div class="radio-tiles radio-tiles-3">
+            <label class="rtile">
+              <input type="radio" name="worktype" value="remote" checked onchange="onFieldChange()">
+              <div class="rtile-inner">
+                <div class="rtile-dot"></div>
+                <div class="rtile-label"><strong>💻 Remote</strong>Full WFH/WFC</div>
+              </div>
+            </label>
+            <label class="rtile">
+              <input type="radio" name="worktype" value="hybrid" onchange="onFieldChange()">
+              <div class="rtile-inner">
+                <div class="rtile-dot"></div>
+                <div class="rtile-label"><strong>🔄 Hybrid</strong>Campuran kantor</div>
+              </div>
+            </label>
+            <label class="rtile">
+              <input type="radio" name="worktype" value="freelance" onchange="onFieldChange()">
+              <div class="rtile-inner">
+                <div class="rtile-dot"></div>
+                <div class="rtile-label"><strong>⚡ Freelance</strong>Project-based</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Preferred vibe -->
+        <div class="form-group">
+          <label class="flbl">Suasana Favorit</label>
+          <div class="radio-tiles radio-tiles-2">
+            <label class="rtile">
+              <input type="radio" name="vibe" value="chill" checked onchange="onFieldChange()">
+              <div class="rtile-inner">
+                <div class="rtile-dot"></div>
+                <div class="rtile-label"><strong>🌿 Chill & Sepi</strong>Fokus, tenang, minim gangguan</div>
+              </div>
+            </label>
+            <label class="rtile">
+              <input type="radio" name="vibe" value="buzzy" onchange="onFieldChange()">
+              <div class="rtile-inner">
+                <div class="rtile-dot"></div>
+                <div class="rtile-label"><strong>🔥 Rame & Hype</strong>Energi ramai, networking</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Must-haves chips -->
+        <div class="form-group">
+          <label class="flbl">Fasilitas Yang Wajib Ada</label>
+          <div class="pref-grid">
+            <label class="pref-chip"><input type="checkbox" value="ac" checked onchange="onFieldChange()"><div class="pref-chip-inner">❄️ AC</div></label>
+            <label class="pref-chip"><input type="checkbox" value="colokan" checked onchange="onFieldChange()"><div class="pref-chip-inner">🔌 Colokan Banyak</div></label>
+            <label class="pref-chip"><input type="checkbox" value="wifi" checked onchange="onFieldChange()"><div class="pref-chip-inner">📶 WiFi Cepat</div></label>
+            <label class="pref-chip"><input type="checkbox" value="sofa" onchange="onFieldChange()"><div class="pref-chip-inner">🛋️ Sofa</div></label>
+            <label class="pref-chip"><input type="checkbox" value="makanan" onchange="onFieldChange()"><div class="pref-chip-inner">🍛 Makanan Berat</div></label>
+            <label class="pref-chip"><input type="checkbox" value="outdoor" onchange="onFieldChange()"><div class="pref-chip-inner">🌳 Outdoor</div></label>
+            <label class="pref-chip"><input type="checkbox" value="parking" onchange="onFieldChange()"><div class="pref-chip-inner">🅿️ Parkir Luas</div></label>
+            <label class="pref-chip"><input type="checkbox" value="meetroom" onchange="onFieldChange()"><div class="pref-chip-inner">🏢 Meeting Room</div></label>
+          </div>
+        </div>
+
+        <!-- Min WiFi speed -->
+        <div class="form-group">
+          <label class="flbl">Minimum WiFi Speed</label>
+          <div class="radio-tiles" style="grid-template-columns:repeat(4,1fr)">
+            <label class="rtile">
+              <input type="radio" name="minwifi" value="any" onchange="onFieldChange()">
+              <div class="rtile-inner" style="flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px">
+                <div class="rtile-dot"></div>
+                <div class="rtile-label"><strong>Bebas</strong></div>
+              </div>
+            </label>
+            <label class="rtile">
+              <input type="radio" name="minwifi" value="20" checked onchange="onFieldChange()">
+              <div class="rtile-inner" style="flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px">
+                <div class="rtile-dot"></div>
+                <div class="rtile-label"><strong>20+</strong>Mbps</div>
+              </div>
+            </label>
+            <label class="rtile">
+              <input type="radio" name="minwifi" value="50" onchange="onFieldChange()">
+              <div class="rtile-inner" style="flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px">
+                <div class="rtile-dot"></div>
+                <div class="rtile-label"><strong>50+</strong>Mbps</div>
+              </div>
+            </label>
+            <label class="rtile">
+              <input type="radio" name="minwifi" value="100" onchange="onFieldChange()">
+              <div class="rtile-inner" style="flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px">
+                <div class="rtile-dot"></div>
+                <div class="rtile-label"><strong>100+</strong>Mbps</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI -->
+  <div class="form-card">
+    <div class="card-head">
+      <div class="card-head-icon">🔔</div>
+      <div>
+        <div class="card-head-title">NOTIFIKASI</div>
+        <div class="card-head-sub">// ATUR APA AJA YANG MAU KAMU TERIMA</div>
+      </div>
+    </div>
+    <div class="card-body" style="padding-bottom:20px">
+
+      <div class="toggle-row">
+        <div class="toggle-left">
+          <div class="toggle-icon">📡</div>
+          <div class="toggle-text">
+            <strong>Update Speedtest Baru</strong>
+            <span>Notif kalau ada data speedtest baru di kafe favoritmu</span>
+          </div>
+        </div>
+        <div class="tswitch on" id="notif-speed" onclick="toggleSwitch(this)" data-key="notif-speed"></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-left">
+          <div class="toggle-icon">🏆</div>
+          <div class="toggle-text">
+            <strong>Kafe Baru Masuk Top 5</strong>
+            <span>Notif kalau ada kafe baru yang masuk rekomendasi WFC</span>
+          </div>
+        </div>
+        <div class="tswitch on" id="notif-top5" onclick="toggleSwitch(this)" data-key="notif-top5"></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-left">
+          <div class="toggle-icon">💬</div>
+          <div class="toggle-text">
+            <strong>Reply ke Review Kamu</strong>
+            <span>Notif kalau ada yang merespons review atau speedtest kamu</span>
+          </div>
+        </div>
+        <div class="tswitch" id="notif-reply" onclick="toggleSwitch(this)" data-key="notif-reply"></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-left">
+          <div class="toggle-icon">📰</div>
+          <div class="toggle-text">
+            <strong>Newsletter Mingguan</strong>
+            <span>Roundup kafe terbaik dan data WiFi minggu ini</span>
+          </div>
+        </div>
+        <div class="tswitch" id="notif-news" onclick="toggleSwitch(this)" data-key="notif-news"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PRIVASI -->
+  <div class="form-card">
+    <div class="card-head">
+      <div class="card-head-icon">🔒</div>
+      <div>
+        <div class="card-head-title">PRIVASI</div>
+        <div class="card-head-sub">// SIAPA YANG BISA LIHAT APA</div>
+      </div>
+    </div>
+    <div class="card-body" style="padding-bottom:20px">
+
+      <div class="toggle-row">
+        <div class="toggle-left">
+          <div class="toggle-icon">👁️</div>
+          <div class="toggle-text">
+            <strong>Profil Publik</strong>
+            <span>Orang lain bisa melihat profil dan review kamu</span>
+          </div>
+        </div>
+        <div class="tswitch on" id="priv-public" onclick="toggleSwitch(this)"></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-left">
+          <div class="toggle-icon">📍</div>
+          <div class="toggle-text">
+            <strong>Tampilkan Area Favorit</strong>
+            <span>Area WFC favorit kamu terlihat di profil publik</span>
+          </div>
+        </div>
+        <div class="tswitch on" id="priv-area" onclick="toggleSwitch(this)"></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-left">
+          <div class="toggle-icon">⚡</div>
+          <div class="toggle-text">
+            <strong>Tampilkan Riwayat Speedtest</strong>
+            <span>Semua speedtest yang kamu submit bisa dilihat publik</span>
+          </div>
+        </div>
+        <div class="tswitch" id="priv-speed" onclick="toggleSwitch(this)"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DANGER ZONE -->
+  <div class="danger-card">
+    <div class="card-head">
+      <div class="card-head-icon">⚠️</div>
+      <div>
+        <div class="card-head-title" style="color:var(--accent2)">DANGER ZONE</div>
+        <div class="card-head-sub">// TINDAKAN YANG TIDAK BISA DIBATALKAN</div>
+      </div>
+    </div>
+
+    <div class="danger-item">
+      <div class="danger-info">
+        <strong>Ganti Password</strong>
+        <p>Perbarui password akun kamu untuk keamanan yang lebih baik</p>
+      </div>
+      <button class="btn-danger" onclick="showToast('🔐 Link reset password sudah dikirim ke email kamu','info')">Ganti Password →</button>
+    </div>
+
+    <div class="danger-item">
+      <div class="danger-info">
+        <strong>Hapus Semua Data Speedtest</strong>
+        <p>Semua 38 speedtest yang kamu submit akan dihapus permanen dari database</p>
+      </div>
+      <button class="btn-danger" onclick="showConfirm('deleteSpeed','Hapus Semua Speedtest?','38 data speedtest kamu akan dihapus permanen. Data ini tidak bisa dipulihkan.')">Hapus Data →</button>
+    </div>
+
+    <div class="danger-item">
+      <div class="danger-info">
+        <strong>Hapus Akun</strong>
+        <p>Akun, profil, review, dan semua data kamu akan dihapus permanen selamanya</p>
+      </div>
+      <button class="btn-danger" onclick="showConfirm('deleteAccount','Hapus Akun?','Semua data kamu termasuk profil, review, dan speedtest akan hilang selamanya. Tindakan ini tidak bisa dibatalkan.')">Hapus Akun →</button>
+    </div>
+  </div>
+
+  <!-- FORM ACTIONS -->
+  <div class="form-actions">
+    <a href="profile.html" class="btn-cancel">Batal</a>
+    <button class="btn-save" id="saveBtn" onclick="saveProfile()">SIMPAN PERUBAHAN →</button>
+  </div>
+
+</div><!-- /page -->
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box">
+    <div class="modal-icon" id="confirmIcon">⚠️</div>
+    <div class="modal-title" id="confirmTitle">Yakin?</div>
+    <div class="modal-desc" id="confirmDesc">Tindakan ini tidak bisa dibatalkan.</div>
+    <div class="modal-btns">
+      <button class="btn-cancel-m" onclick="closeConfirm()">Batal</button>
+      <button class="btn-confirm-danger" id="confirmAction" onclick="executeConfirm()">Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ── THEME ──
+function toggleTheme(){
+  const h=document.documentElement,b=document.getElementById('themeBtn');
+  h.setAttribute('data-theme',h.getAttribute('data-theme')==='dark'?'light':'dark');
+  b.textContent=h.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+}
+
+// ── AVATAR ──
+function handleAvatarChange(inp){
+  if(!inp.files||!inp.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const av=document.getElementById('avatarDisplay');
+    av.innerHTML=`<img src="${e.target.result}" alt="Avatar" style="display:block">`;
+  };
+  r.readAsDataURL(inp.files[0]);
+  onFieldChange();
+}
+
+// ── USERNAME CHECK ──
+const takenUsernames=['arifk','ngopi_mlg','spaceseekers','admin','user123'];
+let usernameTimer=null;
+function checkUsername(val){
+  clearTimeout(usernameTimer);
+  const hint=document.getElementById('usernameHint');
+  const wrap=document.getElementById('usernameWrap');
+  if(!val){hint.textContent='// username tidak boleh kosong';hint.className='fhint error';return;}
+  if(val.length<3){hint.textContent='// minimal 3 karakter';hint.className='fhint error';return;}
+  if(!/^[a-z0-9_.]+$/.test(val)){hint.textContent='// hanya huruf kecil, angka, titik, dan underscore';hint.className='fhint error';return;}
+  hint.textContent='// Mengecek...';hint.className='fhint';
+  usernameTimer=setTimeout(()=>{
+    if(takenUsernames.includes(val)){
+      hint.textContent='// @'+val+' sudah dipakai orang lain';
+      hint.className='fhint error';
+    } else {
+      hint.textContent='// ✓ @'+val+' tersedia — ngopi.mlg/u/'+val;
+      hint.className='fhint success';
+      onFieldChange();
+    }
+  },600);
+}
+
+// ── CHAR COUNTER ──
+function countChars(el,countId,max){
+  const len=el.value.length;
+  const c=document.getElementById(countId);
+  c.textContent=len+' / '+max;
+  c.className='char-count'+(len>max*.85?' warn':'');
+}
+
+// ── LIVE PREVIEW NAME ──
+function updatePreviewName(){
+  const f=document.getElementById('fname').value.trim();
+  const l=document.getElementById('lname').value.trim();
+  const full=(f+' '+l).trim();
+  const display=document.getElementById('previewName');
+  if(display)display.textContent=full||'—';
+  // Update avatar initials if no image
+  const av=document.getElementById('avatarDisplay');
+  if(!av.querySelector('img')){
+    const initials=(f[0]||'')+(l[0]||'');
+    av.textContent=initials.toUpperCase()||'?';
+  }
+}
+document.getElementById('fname').addEventListener('input',updatePreviewName);
+document.getElementById('lname').addEventListener('input',updatePreviewName);
+
+// ── TOGGLE SWITCH ──
+function toggleSwitch(el){
+  el.classList.toggle('on');
+  const knob=el.querySelector('.tswitch-knob');
+  onFieldChange();
+}
+
+// ── COMPLETENESS ──
+let isDirty=false;
+function onFieldChange(){
+  isDirty=true;
+  calcCompleteness();
+}
+
+function calcCompleteness(){
+  const fields=[
+    !!document.getElementById('fname').value.trim(),
+    !!document.getElementById('username').value.trim(),
+    !!document.getElementById('bio').value.trim(),
+    !!document.getElementById('email').value.trim(),
+    !!document.getElementById('city').value.trim(),
+    !!document.getElementById('area').value,
+    !!document.getElementById('ig').value.trim()||!!document.getElementById('tw').value.trim(),
+    document.getElementById('avatarDisplay').querySelector('img')!==null,
+  ];
+  const done=fields.filter(Boolean).length;
+  const pct=Math.round((done/fields.length)*100);
+  document.getElementById('pcBar').style.width=pct+'%';
+  document.getElementById('pcPct').textContent=pct+'%';
+  const tips=['// Tambahkan lebih banyak info','// Hampir lengkap!','// Profil lengkap 🎉'];
+  const tipIdx=pct<50?0:pct<90?1:2;
+  document.getElementById('pcTip').textContent=tips[tipIdx];
+}
+calcCompleteness();
+
+// ── SAVE ──
+function saveProfile(){
+  const fname=document.getElementById('fname').value.trim();
+  const username=document.getElementById('username').value.trim();
+  if(!fname){showToast('⚠️ Nama depan tidak boleh kosong','error');return;}
+  if(!username){showToast('⚠️ Username tidak boleh kosong','error');return;}
+  const hint=document.getElementById('usernameHint');
+  if(hint.classList.contains('error')){showToast('⚠️ Perbaiki username dulu ya','error');return;}
+  const btn=document.getElementById('saveBtn');
+  btn.classList.add('saving');
+  btn.textContent='MENYIMPAN...';
+  setTimeout(()=>{
+    btn.classList.remove('saving');
+    btn.textContent='SIMPAN PERUBAHAN →';
+    isDirty=false;
+    showToast('✅ Profil berhasil disimpan!','success');
+    calcCompleteness();
+  },1200);
+}
+
+// ── CONFIRM MODAL ──
+let _confirmAction=null;
+function showConfirm(action,title,desc){
+  _confirmAction=action;
+  document.getElementById('confirmTitle').textContent=title;
+  document.getElementById('confirmDesc').textContent=desc;
+  document.getElementById('confirmModal').classList.add('active');
+}
+function closeConfirm(){document.getElementById('confirmModal').classList.remove('active');}
+function executeConfirm(){
+  closeConfirm();
+  if(_confirmAction==='deleteAccount'){
+    showToast('🗑️ Akun akan dihapus dalam 30 hari. Cek email kamu.','error');
+  } else if(_confirmAction==='deleteSpeed'){
+    showToast('🗑️ 38 data speedtest telah dihapus.','error');
+  }
+  _confirmAction=null;
+}
+document.getElementById('confirmModal').addEventListener('click',function(e){if(e.target===this)closeConfirm();});
+
+// ── TOAST ──
+function showToast(msg,type){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');
+  t.className='toast toast-'+(type||'info');
+  t.textContent=msg;
+  c.appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400);},3200);
+}
+
+// ── UNSAVED CHANGES WARNING ──
+window.addEventListener('beforeunload',e=>{
+  if(isDirty){e.preventDefault();e.returnValue='';}
+});
+
+// ── ESC ──
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeConfirm();});
+
+// Init char count
+countChars(document.getElementById('bio'),'bioCount',160);
+</script>
+</body>
+</html>

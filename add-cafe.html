@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tambah Kafe — NGOPI.MLG</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--a:#CDFF47;--a2:#FF3B5C;--a3:#00E5FF;--a4:#FF9F47;--fd:'Bebas Neue',sans-serif;--fb:'Space Grotesk',sans-serif;--fm:'DM Mono',monospace;--r:16px;--rs:8px;--tr:.25s cubic-bezier(.4,0,.2,1)}
+[data-theme="dark"]{--bg:#0A0A0B;--bg2:#111114;--bg3:#1A1A1F;--bg4:#242429;--brd:#2A2A30;--tx:#F0F0F5;--tx2:#888896;--tx3:#555560;--sh:rgba(0,0,0,.6);--a:#CDFF47;--a2:#FF3B5C;--a3:#00E5FF}
+[data-theme="light"]{--bg:#FAF9F6;--bg2:#F2F1EE;--bg3:#E8E6E1;--bg4:#DDD9D2;--brd:#C8C4BC;--tx:#18181A;--tx2:#4A4A52;--tx3:#8A8880;--sh:rgba(0,0,0,.10);--a:#6BBF00;--a2:#E02040;--a3:#007BB5}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);min-height:100vh;transition:background var(--tr),color var(--tr)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--a);border-radius:3px}
+
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(10,10,11,.92);border-bottom:1px solid var(--brd);backdrop-filter:blur(20px)}
+[data-theme="light"] nav{background:rgba(250,249,246,.92)}
+.nav-logo{font-family:var(--fd);font-size:24px;letter-spacing:2px;color:var(--tx);text-decoration:none}
+.nav-logo span{color:var(--a)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nbtn{font-family:var(--fm);font-size:11px;color:var(--tx2);text-decoration:none;border:1px solid var(--brd);border-radius:100px;padding:7px 16px;transition:all var(--tr);background:transparent;cursor:pointer;letter-spacing:.5px}
+.nbtn:hover{border-color:var(--a);color:var(--a)}
+.theme-btn{width:36px;height:36px;border-radius:50%;background:var(--bg3);border:1px solid var(--brd);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all var(--tr)}
+.theme-btn:hover{background:var(--a);transform:rotate(20deg)}
+
+/* PAGE HEADER */
+.page-header{padding:48px 40px 0;max-width:1040px;margin:0 auto}
+@media(max-width:600px){.page-header{padding:32px 20px 0}}
+.ph-eyebrow{font-family:var(--fm);font-size:10px;letter-spacing:3px;color:var(--a);text-transform:uppercase;margin-bottom:10px}
+.ph-title{font-family:var(--fd);font-size:clamp(44px,6vw,72px);letter-spacing:1px;line-height:.92;margin-bottom:10px}
+.ph-sub{font-family:var(--fm);font-size:12px;color:var(--tx3);letter-spacing:.5px;line-height:1.7;max-width:520px}
+
+/* MAIN LAYOUT */
+.main-wrap{max-width:1040px;margin:40px auto 80px;padding:0 40px;display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
+@media(max-width:860px){.main-wrap{grid-template-columns:1fr;padding:0 20px}}
+
+/* STEP NAV — horizontal pill stepper */
+.step-nav{display:flex;gap:0;margin-bottom:24px;background:var(--bg2);border:1px solid var(--brd);border-radius:var(--rs);overflow:hidden}
+.sn-item{flex:1;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border-right:1px solid var(--brd);transition:all var(--tr);position:relative}
+.sn-item:last-child{border-right:none}
+.sn-item:hover{background:var(--bg3)}
+.sn-num{font-family:var(--fd);font-size:18px;line-height:1;color:var(--tx3);transition:color var(--tr)}
+.sn-lbl{font-family:var(--fm);font-size:8px;letter-spacing:1.5px;color:var(--tx3);text-transform:uppercase;text-align:center;transition:color var(--tr)}
+.sn-item.active{background:rgba(205,255,71,.06)}
+.sn-item.active .sn-num{color:var(--a)}
+.sn-item.active .sn-lbl{color:var(--a)}
+.sn-item.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--a)}
+.sn-item.done .sn-num{color:rgba(205,255,71,.5)}
+.sn-item.done .sn-lbl{color:rgba(205,255,71,.4)}
+.sn-item.done::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(205,255,71,.25)}
+@media(max-width:500px){.sn-lbl{display:none}}
+
+/* STEP PANEL */
+.step-panel{display:none}
+.step-panel.active{display:block;animation:fadeUp .3s ease}
+
+/* FORM CARD */
+.form-card{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);overflow:hidden;margin-bottom:16px;transition:border-color var(--tr)}
+
+/* colored left border per step */
+.form-card.step-1{border-left:3px solid var(--a)}
+.form-card.step-2{border-left:3px solid var(--a4)}
+.form-card.step-3{border-left:3px solid var(--a3)}
+.form-card.step-4{border-left:3px solid rgba(205,255,71,.4)}
+.form-card.step-5{border-left:3px solid var(--a2)}
+
+.fc-head{padding:18px 24px;border-bottom:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between}
+.fc-title{font-family:var(--fd);font-size:22px;letter-spacing:.5px}
+.fc-step{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:2px}
+.fc-body{padding:24px}
+.fc-divider{height:1px;background:var(--brd);margin:20px 0}
+
+/* SECTION ACCENT BAR */
+.sec-accent{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.sec-accent-bar{width:3px;height:18px;border-radius:2px;flex-shrink:0}
+.sec-accent-bar.green{background:var(--a)}
+.sec-accent-bar.cyan{background:var(--a3)}
+.sec-accent-bar.orange{background:var(--a4)}
+.sec-accent-bar.red{background:var(--a2)}
+.sec-accent-title{font-family:var(--fd);font-size:16px;letter-spacing:.5px}
+.sec-accent-sub{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:.5px;margin-left:auto}
+
+/* FORM ELEMENTS */
+.form-group{margin-bottom:20px}
+.form-group:last-child{margin-bottom:0}
+
+/* Label hierarchy — varied sizes, all left-aligned */
+.flbl{font-family:var(--fm);font-size:11px;letter-spacing:2px;color:var(--tx2);text-transform:uppercase;display:flex;align-items:center;gap:6px;margin-bottom:8px;text-align:left}
+.flbl .req{color:var(--a2);font-size:10px;letter-spacing:0;text-transform:none;margin-left:auto}
+.flbl .opt{color:var(--tx3);font-size:9px;letter-spacing:0;text-transform:none;margin-left:auto}
+
+/* Bigger label for primary fields */
+.flbl-lg{font-family:var(--fd);font-size:17px;letter-spacing:.5px;display:flex;align-items:center;gap:8px;margin-bottom:10px;text-align:left}
+.flbl-lg .req{font-family:var(--fm);font-size:10px;color:var(--a2);letter-spacing:0;margin-left:auto}
+.flbl-lg .opt{font-family:var(--fm);font-size:9px;color:var(--tx3);letter-spacing:0;margin-left:auto}
+
+/* Smaller label for secondary fields */
+.flbl-sm{font-family:var(--fm);font-size:9px;letter-spacing:2.5px;color:var(--tx3);text-transform:uppercase;display:flex;align-items:center;gap:5px;margin-bottom:6px;text-align:left}
+.flbl-sm .req{color:var(--a2);margin-left:auto;text-transform:none;letter-spacing:0}
+.flbl-sm .opt{color:var(--tx3);margin-left:auto;text-transform:none;letter-spacing:0}
+
+.finput,.fsel,.ftextarea{width:100%;background:var(--bg3);border:1px solid var(--brd);border-radius:var(--rs);padding:12px 15px;color:var(--tx);font-family:var(--fb);font-size:14px;outline:none;transition:border-color var(--tr),box-shadow var(--tr);-webkit-appearance:none}
+.finput:focus,.fsel:focus,.ftextarea:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(205,255,71,.1)}
+.finput::placeholder,.ftextarea::placeholder{color:var(--tx3)}
+.ftextarea{resize:vertical;min-height:80px;line-height:1.6}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:500px){.fg-row,.fg-row3{grid-template-columns:1fr}}
+
+/* URL/link input style */
+.finput-url{background:var(--bg3);border:1px solid var(--brd);border-radius:var(--rs);display:flex;align-items:center;overflow:hidden;transition:border-color var(--tr),box-shadow var(--tr)}
+.finput-url:focus-within{border-color:var(--a3);box-shadow:0 0 0 3px rgba(0,229,255,.1)}
+.finput-url-prefix{font-family:var(--fm);font-size:11px;color:var(--tx3);padding:12px 10px 12px 15px;letter-spacing:.3px;white-space:nowrap;border-right:1px solid var(--brd);background:var(--bg4);user-select:none}
+.finput-url input{flex:1;background:transparent;border:none;padding:12px 15px;color:var(--tx);font-family:var(--fb);font-size:14px;outline:none;min-width:0}
+.finput-url input::placeholder{color:var(--tx3)}
+
+/* INPUT WITH SUFFIX */
+.input-suffix-wrap{position:relative}
+.input-suffix-wrap .finput{padding-right:52px}
+.input-suffix{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:1px;pointer-events:none}
+
+/* TOGGLE CHIPS */
+.chips-grid{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--fm);font-size:11px;border:1px solid var(--brd);border-radius:var(--rs);padding:9px 14px;cursor:pointer;transition:all var(--tr);color:var(--tx2);background:var(--bg3);display:flex;align-items:center;gap:7px;user-select:none}
+.chip:hover{border-color:var(--tx2)}
+.chip.on{border-color:var(--a);background:rgba(205,255,71,.08);color:var(--a)}
+.chip.on-cyan{border-color:var(--a3);background:rgba(0,229,255,.08);color:var(--a3)}
+.chip.on-orange{border-color:var(--a4);background:rgba(255,159,71,.08);color:var(--a4)}
+.chip.on-red{border-color:var(--a2);background:rgba(255,59,92,.08);color:var(--a2)}
+.chip .chip-icon{font-size:14px}
+
+/* RADIO GROUP */
+.radio-group{display:flex;gap:8px;flex-wrap:wrap}
+.radio-opt{border:1px solid var(--brd);border-radius:var(--rs);padding:10px 16px;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11px;color:var(--tx2);letter-spacing:.3px}
+.radio-opt:hover{border-color:var(--tx2)}
+.radio-opt.sel{border-color:var(--a);background:rgba(205,255,71,.07);color:var(--a)}
+.radio-opt.sel-red{border-color:var(--a2);background:rgba(255,59,92,.07);color:var(--a2)}
+.radio-opt.sel-orange{border-color:var(--a4);background:rgba(255,159,71,.07);color:var(--a4)}
+.radio-opt input{accent-color:var(--a);width:13px;height:13px}
+
+/* PRICE RANGE */
+.price-range-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.price-range-sep{font-family:var(--fm);font-size:14px;color:var(--tx3);text-align:center;padding-top:18px}
+
+/* PHOTO UPLOAD */
+.photo-upload{border:2px dashed var(--brd);border-radius:var(--rs);padding:28px;text-align:center;cursor:pointer;transition:all var(--tr);position:relative;overflow:hidden}
+.photo-upload:hover{border-color:var(--a);background:rgba(205,255,71,.03)}
+.photo-upload.has-file{border-style:solid;border-color:rgba(205,255,71,.3);background:rgba(205,255,71,.04)}
+.pu-icon{font-size:32px;margin-bottom:10px}
+.pu-title{font-family:var(--fd);font-size:18px;letter-spacing:.5px;margin-bottom:4px}
+.pu-sub{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:.5px}
+.pu-input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pu-preview{width:100%;border-radius:var(--rs);object-fit:cover;max-height:200px;display:none}
+.pu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pu-small{height:120px;padding:16px;border:2px dashed var(--brd);border-radius:var(--rs);cursor:pointer;transition:all var(--tr);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pu-small:hover{border-color:var(--a)}
+.pu-small .pu-input{position:absolute;inset:0;opacity:0}
+.pu-small-icon{font-size:22px}
+.pu-small-label{font-family:var(--fm);font-size:10px;color:var(--tx3);text-align:center;letter-spacing:.5px}
+
+/* SECTION LABEL */
+.sec-lbl{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:var(--tx3);text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--brd)}
+
+/* STEP NAVIGATION BUTTONS */
+.step-btns{display:flex;gap:10px;margin-top:4px;padding-top:20px;border-top:1px solid var(--brd)}
+.btn-prev{font-family:var(--fm);font-size:11px;letter-spacing:1px;background:transparent;color:var(--tx2);border:1px solid var(--brd);border-radius:var(--rs);padding:13px 20px;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;gap:8px}
+.btn-prev:hover{border-color:var(--tx2);color:var(--tx)}
+.btn-next{flex:1;font-family:var(--fd);font-size:20px;letter-spacing:2px;background:var(--a);color:#000;border:none;border-radius:var(--rs);padding:13px;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(205,255,71,.3)}
+.btn-next.cyan{background:var(--a3)}
+.btn-next.cyan:hover{box-shadow:0 8px 30px rgba(0,229,255,.3)}
+.btn-next.orange{background:var(--a4)}
+.btn-next.orange:hover{box-shadow:0 8px 30px rgba(255,159,71,.3)}
+
+/* SUBMIT */
+.submit-btn{width:100%;font-family:var(--fd);font-size:22px;letter-spacing:3px;background:var(--a);color:#000;border:none;border-radius:var(--rs);padding:15px;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(205,255,71,.3)}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* STICKY SIDEBAR */
+.sidebar-sticky{position:sticky;top:80px}
+.sidebar-section{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.ss-head{padding:14px 18px;border-bottom:1px solid var(--brd)}
+.ss-title{font-family:var(--fd);font-size:18px;letter-spacing:.5px}
+.ss-sub{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:1px;margin-top:2px}
+.ss-body{padding:16px 18px}
+
+/* STEP MINI IN SIDEBAR */
+.sb-steps{display:flex;flex-direction:column;gap:6px}
+.sb-step{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--rs);cursor:pointer;transition:all var(--tr)}
+.sb-step:hover{background:var(--bg3)}
+.sb-step.active{background:rgba(205,255,71,.06)}
+.sb-step-num{width:22px;height:22px;border-radius:50%;border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:13px;color:var(--tx3);flex-shrink:0;transition:all var(--tr)}
+.sb-step.active .sb-step-num{border-color:var(--a);color:var(--a);background:rgba(205,255,71,.1)}
+.sb-step.done .sb-step-num{border-color:rgba(205,255,71,.3);background:rgba(205,255,71,.07);color:var(--a)}
+.sb-step-info{flex:1}
+.sb-step-lbl{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:1px;text-transform:uppercase;transition:color var(--tr)}
+.sb-step.active .sb-step-lbl{color:var(--a)}
+.sb-step.done .sb-step-lbl{color:rgba(205,255,71,.5)}
+.sb-step-sub{font-family:var(--fm);font-size:9px;color:var(--tx3);letter-spacing:.3px;margin-top:1px}
+
+/* LIVE PREVIEW CARD */
+.preview-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--brd)}
+.preview-row:last-child{border-bottom:none}
+.pr-label{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:.3px}
+.pr-val{font-family:var(--fm);font-size:11px;color:var(--tx);text-align:right;max-width:170px;word-break:break-word}
+.pr-val.accent{color:var(--a)}
+.pr-val.cyan{color:var(--a3)}
+
+/* COMPLETENESS */
+.completeness-bar{height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;margin:10px 0 6px}
+.cb-fill{height:100%;background:linear-gradient(90deg,var(--a),var(--a3));border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+.cb-pct{font-family:var(--fd);font-size:36px;color:var(--a);line-height:1}
+.cb-label{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:1px}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:7px}
+.cl-item{display:flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11px;color:var(--tx3);transition:color var(--tr)}
+.cl-item.done{color:var(--a)}
+.cl-dot{width:6px;height:6px;border-radius:50%;background:var(--brd);flex-shrink:0;transition:background var(--tr)}
+.cl-item.done .cl-dot{background:var(--a)}
+
+/* TIP */
+.tip-item{display:flex;gap:10px;margin-bottom:12px}
+.tip-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+.tip-text{font-family:var(--fm);font-size:11px;color:var(--tx2);letter-spacing:.3px;line-height:1.6}
+
+/* SUCCESS */
+.success-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:none;align-items:center;justify-content:center}
+.success-overlay.show{display:flex}
+.success-card{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--r);padding:48px 40px;max-width:440px;width:90%;text-align:center;animation:popIn .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.sc-emoji{font-size:64px;margin-bottom:20px}
+.sc-title{font-family:var(--fd);font-size:46px;letter-spacing:1px;color:var(--a);margin-bottom:8px}
+.sc-msg{font-family:var(--fm);font-size:12px;color:var(--tx3);letter-spacing:.5px;line-height:1.8;margin-bottom:28px}
+.sc-actions{display:flex;flex-direction:column;gap:10px}
+.sc-btn{font-family:var(--fd);font-size:17px;letter-spacing:2px;border-radius:var(--rs);padding:13px;cursor:pointer;transition:all var(--tr);border:none;text-decoration:none;display:block;text-align:center}
+.sc-btn.primary{background:var(--a);color:#000}
+.sc-btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(205,255,71,.3)}
+.sc-btn.secondary{background:var(--bg3);color:var(--tx2);border:1px solid var(--brd)}
+.sc-btn.secondary:hover{border-color:var(--tx2);color:var(--tx)}
+
+/* SCHEDULE */
+.schedule-row{background:var(--bg3);border:1px solid var(--brd);border-radius:var(--rs);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.schedule-days{display:flex;flex-wrap:wrap;gap:5px}
+.day-chip{font-family:var(--fm);font-size:10px;border:1px solid var(--brd);border-radius:5px;padding:4px 9px;cursor:pointer;transition:all var(--tr);color:var(--tx3);background:var(--bg4);user-select:none;letter-spacing:.3px}
+.day-chip.active{border-color:var(--a);background:rgba(205,255,71,.1);color:var(--a)}
+.day-chip.used{opacity:.3;pointer-events:none}
+.schedule-times{display:grid;grid-template-columns:1fr auto 1fr auto;gap:8px;align-items:center}
+.schedule-times .finput{padding:9px 12px;font-size:13px}
+.schedule-sep{font-family:var(--fm);font-size:12px;color:var(--tx3);text-align:center}
+.schedule-remove{width:28px;height:28px;border-radius:5px;background:transparent;border:1px solid var(--brd);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--tx3);transition:all var(--tr);flex-shrink:0}
+.schedule-remove:hover{border-color:var(--a2);color:var(--a2);background:rgba(255,59,92,.08)}
+.schedule-remove svg{width:13px;height:13px;stroke-width:2}
+.schedule-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.schedule-label{font-family:var(--fm);font-size:9px;color:var(--tx3);letter-spacing:2px;text-transform:uppercase}
+.add-schedule-btn{font-family:var(--fm);font-size:11px;color:var(--a);border:1px dashed rgba(205,255,71,.3);background:rgba(205,255,71,.04);border-radius:var(--rs);padding:9px 16px;cursor:pointer;display:flex;align-items:center;gap:7px;letter-spacing:.5px;transition:all var(--tr);width:100%}
+.add-schedule-btn:hover{background:rgba(205,255,71,.08);border-color:rgba(205,255,71,.5)}
+.schedule-tutup{display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:11px;color:var(--tx3);cursor:pointer;margin-top:4px}
+.schedule-tutup input{accent-color:var(--a2);width:13px;height:13px}
+.schedule-tutup.checked{color:var(--a2)}
+.outlet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.outlet-grid{grid-template-columns:1fr}}
+.outlet-opt{border:1px solid var(--brd);border-radius:var(--rs);padding:14px;cursor:pointer;transition:all var(--tr);display:flex;flex-direction:column;gap:5px;background:var(--bg3);position:relative}
+.outlet-opt:hover{border-color:var(--tx2)}
+.outlet-opt input{position:absolute;opacity:0;pointer-events:none}
+.outlet-opt.sel{border-color:var(--a);background:rgba(205,255,71,.07)}
+.outlet-opt.sel-red{border-color:var(--a2);background:rgba(255,59,92,.07)}
+.outlet-icon{font-size:22px;line-height:1;margin-bottom:2px}
+.outlet-name{font-family:var(--fd);font-size:15px;letter-spacing:.3px;line-height:1.2}
+.outlet-desc{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:.3px;line-height:1.5}
+.outlet-opt.sel .outlet-name{color:var(--a)}
+.outlet-opt.sel .outlet-desc{color:var(--tx2)}
+.outlet-opt.sel-red .outlet-name{color:var(--a2)}
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--bg2);border:1px solid var(--brd);border-radius:var(--rs);padding:12px 16px;display:flex;align-items:center;gap:10px;font-family:var(--fm);font-size:12px;color:var(--tx);box-shadow:0 8px 24px var(--sh);transform:translateX(120%);transition:transform .4s cubic-bezier(.4,0,.2,1);max-width:280px}
+.toast.show{transform:translateX(0)}
+
+/* COLOR ACCENT SECTION HEADERS */
+.section-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:12px}
+.section-tag.green{background:rgba(205,255,71,.08);color:var(--a);border:1px solid rgba(205,255,71,.2)}
+.section-tag.cyan{background:rgba(0,229,255,.08);color:var(--a3);border:1px solid rgba(0,229,255,.2)}
+.section-tag.orange{background:rgba(255,159,71,.08);color:var(--a4);border:1px solid rgba(255,159,71,.2)}
+.section-tag.red{background:rgba(255,59,92,.08);color:var(--a2);border:1px solid rgba(255,59,92,.2)}
+
+/* FIELD HINT */
+.field-hint{font-family:var(--fm);font-size:10px;color:var(--tx3);letter-spacing:.5px;margin-bottom:10px;line-height:1.6}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="ngopi-malang.html" class="nav-logo">NGOPI<span>.</span>MLG</a>
+  <div class="nav-right">
+    <a href="ngopi-malang.html" class="nbtn">← Kembali</a>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="ph-eyebrow"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> KONTRIBUSI</div>
+  <div class="ph-title">TAMBAH<br>KAFE BARU</div>
+  <div class="ph-sub">// Daftarkan kafe yang belum ada di database NGOPI.MLG. Isi data selengkap mungkin biar langsung bisa diverifikasi oleh tim kami.</div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- FORM COLUMN -->
+  <div>
+
+    <!-- STEP NAVIGATOR -->
+    <div class="step-nav" id="stepNav">
+      <div class="sn-item active" onclick="goStep(1)" id="sn-1">
+        <div class="sn-num">01</div>
+        <div class="sn-lbl">Identitas</div>
+      </div>
+      <div class="sn-item" onclick="goStep(2)" id="sn-2">
+        <div class="sn-num">02</div>
+        <div class="sn-lbl">Harga</div>
+      </div>
+      <div class="sn-item" onclick="goStep(3)" id="sn-3">
+        <div class="sn-num">03</div>
+        <div class="sn-lbl">Fasilitas</div>
+      </div>
+      <div class="sn-item" onclick="goStep(4)" id="sn-4">
+        <div class="sn-num">04</div>
+        <div class="sn-lbl">Parkir</div>
+      </div>
+      <div class="sn-item" onclick="goStep(5)" id="sn-5">
+        <div class="sn-num">05</div>
+        <div class="sn-lbl">Foto</div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 1: IDENTITAS KAFE ═══ -->
+    <div class="step-panel active" id="panel-1">
+      <div class="form-card step-1">
+        <div class="fc-head">
+          <div class="fc-title"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> IDENTITAS KAFE</div>
+          <div class="fc-step">// LANGKAH 1 dari 5</div>
+        </div>
+        <div class="fc-body">
+
+          <div class="form-group">
+            <label class="flbl-lg">Nama Kafe <span class="req">*Wajib</span></label>
+            <input class="finput" id="cafeName" placeholder="Contoh: Noi Coffee" oninput="syncPreview()">
+          </div>
+
+          <div class="fg-row">
+            <div class="form-group">
+              <label class="flbl">Area / Kecamatan <span class="req">*</span></label>
+              <select class="fsel" id="cafeArea" onchange="syncPreview()">
+                <option value="">Pilih area...</option>
+                <option>Ijen</option><option>Klojen</option><option>Suhat</option>
+                <option>Sigura-gura</option><option>Dinoyo</option><option>Dau</option>
+                <option>Lowokwaru</option><option>Blimbing</option><option>Sawojajar</option>
+                <option>Kedungkandang</option><option>Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="flbl-sm">Instagram / TikTok <span class="opt">opsional</span></label>
+              <input class="finput" id="cafeSocial" placeholder="@username" oninput="syncPreview()">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="flbl">Alamat Lengkap <span class="req">*</span></label>
+            <input class="finput" id="cafeAddr" placeholder="Jl. Ijen No.12, Klojen, Malang" oninput="syncPreview()">
+          </div>
+
+          <div class="fg-row">
+            <div class="form-group">
+              <label class="flbl-sm">Latitude <span class="opt">opsional</span></label>
+              <input class="finput" id="cafeLat" placeholder="-7.9611" type="number" step="0.0001">
+            </div>
+            <div class="form-group">
+              <label class="flbl-sm">Longitude <span class="opt">opsional</span></label>
+              <input class="finput" id="cafeLng" placeholder="112.6238" type="number" step="0.0001">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="flbl">Jam Operasional <span class="req">*</span></label>
+            <div class="field-hint">// Tambah jadwal jika jam berbeda tiap hari. Seret hari ke jadwal yang sesuai.</div>
+            <div id="scheduleList" style="display:flex;flex-direction:column;gap:10px"></div>
+            <button type="button" class="add-schedule-btn" onclick="addSchedule()" style="margin-top:10px">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah Jadwal
+            </button>
+          </div>
+
+          <div class="step-btns">
+            <button class="btn-next" onclick="goStep(2)">LANGKAH BERIKUTNYA →</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 2: HARGA ═══ -->
+    <div class="step-panel" id="panel-2">
+      <div class="form-card step-2">
+        <div class="fc-head">
+          <div class="fc-title" style="color:var(--a4)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> RANGE HARGA</div>
+          <div class="fc-step">// LANGKAH 2 dari 5</div>
+        </div>
+        <div class="fc-body">
+
+          <div class="section-tag orange"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="2" x2="3" y2="22"/><path d="M3 8C3 5 6 2 9 2s6 3 6 8-3 6-6 6H3"/><line x1="21" y1="2" x2="21" y2="22"/></svg> Makanan</div>
+          <div class="form-group">
+            <div class="price-range-row">
+              <div>
+                <div class="flbl-sm" style="margin-bottom:6px">Mulai dari</div>
+                <div class="input-suffix-wrap">
+                  <input class="finput" id="foodMin" placeholder="15000" type="number" min="0" step="1000" oninput="syncPreview()">
+                  <span class="input-suffix">IDR</span>
+                </div>
+              </div>
+              <div class="price-range-sep">—</div>
+              <div>
+                <div class="flbl-sm" style="margin-bottom:6px">Sampai</div>
+                <div class="input-suffix-wrap">
+                  <input class="finput" id="foodMax" placeholder="65000" type="number" min="0" step="1000" oninput="syncPreview()">
+                  <span class="input-suffix">IDR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-divider"></div>
+
+          <div class="section-tag orange"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Minuman</div>
+          <div class="form-group">
+            <div class="price-range-row">
+              <div>
+                <div class="flbl-sm" style="margin-bottom:6px">Mulai dari</div>
+                <div class="input-suffix-wrap">
+                  <input class="finput" id="drinkMin" placeholder="18000" type="number" min="0" step="1000" oninput="syncPreview()">
+                  <span class="input-suffix">IDR</span>
+                </div>
+              </div>
+              <div class="price-range-sep">—</div>
+              <div>
+                <div class="flbl-sm" style="margin-bottom:6px">Sampai</div>
+                <div class="input-suffix-wrap">
+                  <input class="finput" id="drinkMax" placeholder="50000" type="number" min="0" step="1000" oninput="syncPreview()">
+                  <span class="input-suffix">IDR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-divider"></div>
+
+          <div class="form-group">
+            <label class="flbl">Payment Method <span class="req">*</span></label>
+            <div class="chips-grid" id="paymentChips">
+              <div class="chip on" data-val="cash" onclick="toggleChip(this,'on')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span> Cash</div>
+              <div class="chip on-cyan" data-val="qris" onclick="toggleChip(this,'on-cyan')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/></svg></span> QRIS</div>
+              <div class="chip" data-val="debit" onclick="toggleChip(this,'on')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span> Debit/CC</div>
+              <div class="chip" data-val="ewallet" onclick="toggleChip(this,'on-cyan')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span> e-Wallet</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="flbl-sm">SC & Tax <span class="opt">opsional</span></label>
+            <div class="chips-grid" id="taxChips">
+              <div class="chip" data-val="sc" onclick="toggleTax(this,'sc')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/></svg></span> Service Charge</div>
+              <div class="chip" data-val="ppn" onclick="toggleTax(this,'ppn')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> PPN</div>
+              <div class="chip" data-val="notax" onclick="toggleTax(this,'notax')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Tidak Ada</div>
+            </div>
+          </div>
+          <div class="form-group tax-detail-field" id="taxScWrap" style="display:none">
+            <label class="flbl-sm">Service Charge (%) <span class="req">*</span></label>
+            <div class="input-suffix-wrap"><input class="finput" id="taxScPct" placeholder="5" type="number" min="0" max="30" step="0.5"><span class="input-suffix">%</span></div>
+          </div>
+          <div class="form-group tax-detail-field" id="taxPpnWrap" style="display:none">
+            <label class="flbl-sm">PPN (%) <span class="opt">biasanya 11%</span></label>
+            <div class="input-suffix-wrap"><input class="finput" id="taxPpnPct" placeholder="11" type="number" min="0" max="20" step="0.5" value="11"><span class="input-suffix">%</span></div>
+          </div>
+          <div id="taxPreviewWrap" style="display:none;margin-top:-8px">
+            <div style="font-family:var(--fm);font-size:9px;color:var(--tx3);margin-bottom:6px;letter-spacing:1px">PREVIEW</div>
+            <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,159,71,.08);border:1px solid rgba(255,159,71,.3);border-radius:var(--rs);padding:7px 13px">
+              <span style="font-family:var(--fm);font-size:11px;color:var(--a4)" id="taxPreviewText">SC 5% + PPN 11%</span>
+            </div>
+          </div>
+
+          <div class="step-btns">
+            <button class="btn-prev" onclick="goStep(1)">← KEMBALI</button>
+            <button class="btn-next orange" onclick="goStep(3)">LANGKAH BERIKUTNYA →</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 3: FASILITAS ═══ -->
+    <div class="step-panel" id="panel-3">
+      <div class="form-card step-3">
+        <div class="fc-head">
+          <div class="fc-title" style="color:var(--a3)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> FASILITAS & AREA</div>
+          <div class="fc-step">// LANGKAH 3 dari 5</div>
+        </div>
+        <div class="fc-body">
+
+          <!-- ZONA AREA -->
+          <div class="form-group">
+            <label class="flbl-lg">Zona Area & Pendingin <span class="req">*</span></label>
+            <div class="field-hint">// Pilih semua zona yang tersedia. Tiap zona bisa punya pendingin berbeda.</div>
+
+            <div class="section-tag green"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> INDOOR</div>
+            <div class="chips-grid" style="margin-bottom:14px">
+              <div class="chip" data-val="indoor_ac" onclick="toggleChip(this,'on')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg></span> Indoor — AC</div>
+              <div class="chip" data-val="indoor_kipas" onclick="toggleChip(this,'on')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg></span> Indoor — Kipas</div>
+              <div class="chip" data-val="indoor_ac_kipas" onclick="toggleChip(this,'on')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg></span> Indoor — AC + Kipas</div>
+              <div class="chip" data-val="indoor_noac" onclick="toggleChip(this,'on')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span> Indoor — No AC</div>
+              <div class="chip on-red" data-val="indoor_smoking_ac" onclick="toggleChip(this,'on-red')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 15C2 9.5 7 9.5 7 4"/><path d="M12 9c0 4-4 4-4 9"/><path d="M22 4a5 5 0 0 1-5 5c0 2.5 2 2.5 2 5"/></svg></span> Indoor Smoking — AC</div>
+              <div class="chip on-red" data-val="indoor_smoking_noac" onclick="toggleChip(this,'on-red')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 15C2 9.5 7 9.5 7 4"/><path d="M12 9c0 4-4 4-4 9"/><path d="M22 4a5 5 0 0 1-5 5c0 2.5 2 2.5 2 5"/></svg></span> Indoor Smoking — No AC</div>
+            </div>
+
+            <div class="section-tag cyan"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0z"/><path d="M7 16v5"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg> OUTDOOR / SEMI</div>
+            <div class="chips-grid" style="margin-bottom:14px">
+              <div class="chip" data-val="outdoor_open" onclick="toggleChip(this,'on')"><span class="chip-icon">🌿</span> Outdoor — Open Air</div>
+              <div class="chip" data-val="outdoor_kipas" onclick="toggleChip(this,'on')"><span class="chip-icon">💨</span> Outdoor — Ada Kipas</div>
+              <div class="chip" data-val="semi_ac" onclick="toggleChip(this,'on')"><span class="chip-icon">🌤️</span> Semi-Outdoor — AC</div>
+              <div class="chip" data-val="semi_kipas" onclick="toggleChip(this,'on')"><span class="chip-icon">🌀</span> Semi-Outdoor — Kipas</div>
+              <div class="chip" data-val="semi_open" onclick="toggleChip(this,'on')"><span class="chip-icon">☀️</span> Semi-Outdoor — Open</div>
+            </div>
+
+            <div class="section-tag orange">🏢 ZONA KHUSUS</div>
+            <div class="chips-grid">
+              <div class="chip" data-val="rooftop_open" onclick="toggleChip(this,'on')"><span class="chip-icon">🏙️</span> Rooftop — Open Air</div>
+              <div class="chip" data-val="rooftop_ac" onclick="toggleChip(this,'on')"><span class="chip-icon">🏙️</span> Rooftop — AC</div>
+              <div class="chip" data-val="basement" onclick="toggleChip(this,'on')"><span class="chip-icon">🏛️</span> Basement</div>
+              <div class="chip" data-val="cowork" onclick="toggleChip(this,'on-cyan')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span> Coworking Space</div>
+            </div>
+          </div>
+
+          <div class="fc-divider"></div>
+
+          <!-- COLOKAN LISTRIK -->
+          <div class="form-group">
+            <label class="flbl-lg"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg> Colokan Listrik <span class="req">*</span></label>
+            <div class="field-hint">// Pilih yang paling menggambarkan kondisi colokan di kafe ini.</div>
+            <div class="outlet-grid" id="outletGroup">
+              <label class="outlet-opt" onclick="selectOutlet(this)"><input type="radio" name="outlet" value="tiap_meja"><div class="outlet-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8H6l1 8h10z"/><path d="M10 14v3"/><path d="M14 14v3"/></svg></div><div class="outlet-name">Tiap Meja Ada</div><div class="outlet-desc">Setiap meja punya stop kontak sendiri</div></label>
+              <label class="outlet-opt" onclick="selectOutlet(this)"><input type="radio" name="outlet" value="banyak_dinding"><div class="outlet-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8H6l1 8h10z"/><path d="M10 14v3"/><path d="M14 14v3"/></svg></div><div class="outlet-name">Banyak — Dekat Dinding</div><div class="outlet-desc">Tersebar di pinggir ruangan, perlu duduk dekat dinding</div></label>
+              <label class="outlet-opt" onclick="selectOutlet(this)"><input type="radio" name="outlet" value="terbatas_spot"><div class="outlet-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="outlet-name">Terbatas — Spot Tertentu</div><div class="outlet-desc">Hanya ada di beberapa meja, perlu cari spot</div></label>
+              <label class="outlet-opt" onclick="selectOutlet(this)"><input type="radio" name="outlet" value="ekstensi"><div class="outlet-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8H6l1 8h10z"/><path d="M10 14v3"/><path d="M14 14v3"/></svg></div><div class="outlet-name">Pakai Kabel Ekstensi</div><div class="outlet-desc">Tersedia kabel ekstensi yang bisa dipinjam</div></label>
+              <label class="outlet-opt" onclick="selectOutlet(this)"><input type="radio" name="outlet" value="jarang"><div class="outlet-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="outlet-name">Jarang / Susah Dicari</div><div class="outlet-desc">Ada tapi sedikit banget, sering rebutan</div></label>
+              <label class="outlet-opt" onclick="selectOutlet(this)"><input type="radio" name="outlet" value="none"><div class="outlet-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div><div class="outlet-name">Tidak Ada</div><div class="outlet-desc">Kafe ini tidak menyediakan stop kontak</div></label>
+            </div>
+          </div>
+
+          <div class="fc-divider"></div>
+
+          <!-- KURSI + MAKANAN -->
+          <div class="fg-row">
+            <div class="form-group">
+              <label class="flbl">Tipe Kursi</label>
+              <div class="chips-grid">
+                <div class="chip on" data-val="sofa" onclick="toggleChip(this,'on')"><span class="chip-icon">🛋️</span> Sofa</div>
+                <div class="chip" data-val="kursi" onclick="toggleChip(this,'on')"><span class="chip-icon">🪑</span> Kursi Biasa</div>
+                <div class="chip" data-val="lesehan" onclick="toggleChip(this,'on')"><span class="chip-icon">🪆</span> Lesehan</div>
+                <div class="chip" data-val="bar" onclick="toggleChip(this,'on')"><span class="chip-icon">☕</span> Bar Seat</div>
+                <div class="chip" data-val="bangku" onclick="toggleChip(this,'on')"><span class="chip-icon">🌳</span> Bangku Taman</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="flbl">Menu Makanan</label>
+              <div class="radio-group" id="foodGroup">
+                <label class="radio-opt sel" onclick="selectRadio(this,'foodGroup','sel-orange')"><input type="radio" name="food" value="berat" checked> Ada Makanan Berat</label>
+                <label class="radio-opt" onclick="selectRadio(this,'foodGroup','sel-orange')"><input type="radio" name="food" value="ringan"> Snack / Ringan</label>
+                <label class="radio-opt" onclick="selectRadio(this,'foodGroup','sel')"><input type="radio" name="food" value="none"> Minuman Only</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-divider"></div>
+
+          <!-- MUSHOLA -->
+          <div class="form-group">
+            <label class="flbl"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="M2 22V12a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10"/><path d="M2 22h20"/><path d="M12 2C8 2 6 5 6 8v2h12V8c0-3-2-6-6-6z"/></svg> Mushola / Tempat Ibadah</label>
+            <div class="radio-group" id="musholaGroup">
+              <label class="radio-opt sel" onclick="selectRadio(this,'musholaGroup','sel')"><input type="radio" name="mushola" value="ada" checked> ✓ Tersedia</label>
+              <label class="radio-opt" onclick="selectRadio(this,'musholaGroup','sel-red')"><input type="radio" name="mushola" value="none"> ✕ Tidak Ada</label>
+              <label class="radio-opt" onclick="selectRadio(this,'musholaGroup','sel')"><input type="radio" name="mushola" value="nearby"> 📍 Ada di Dekat Kafe</label>
+            </div>
+          </div>
+
+          <!-- E-MENU -->
+          <div class="form-group">
+            <label class="flbl"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> E-Menu</label>
+            <div class="chips-grid" style="margin-bottom:12px">
+              <div class="chip on-cyan" data-val="qr" onclick="toggleChipEmenu(this,'on-cyan')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/></svg></span> QR Code</div>
+              <div class="chip" data-val="app" onclick="toggleChipEmenu(this,'on-cyan')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span> App / Website</div>
+              <div class="chip" data-val="none" onclick="toggleChipEmenu(this,'on')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span> Menu Fisik Saja</div>
+            </div>
+            <!-- E-Menu Link — appears when QR/App is selected -->
+            <div id="emenuLinkWrap" style="display:none">
+              <label class="flbl-sm" style="margin-bottom:6px">Link E-Menu <span class="opt">opsional — jika punya URL menu digital</span></label>
+              <div class="finput-url">
+                <span class="finput-url-prefix">🔗 https://</span>
+                <input type="text" id="emenuLink" placeholder="menu.cafe.com atau linktr.ee/..." oninput="syncPreview()">
+              </div>
+              <div style="font-family:var(--fm);font-size:9px;color:var(--tx3);letter-spacing:.5px;margin-top:6px">// Bisa berupa link Linktree, GrabFood, PDF menu, atau website resmi kafe</div>
+            </div>
+          </div>
+
+          <!-- FASILITAS LAIN -->
+          <div class="form-group">
+            <label class="flbl">Fasilitas Lainnya</label>
+            <div class="chips-grid">
+              <div class="chip" data-val="toilet" onclick="toggleChip(this,'on')">🚽 Toilet</div>
+              <div class="chip" data-val="locker" onclick="toggleChip(this,'on')">🔒 Loker</div>
+              <div class="chip" data-val="printer" onclick="toggleChip(this,'on')">🖨️ Printer</div>
+              <div class="chip" data-val="proyektor" onclick="toggleChip(this,'on')">📽️ Proyektor</div>
+              <div class="chip" data-val="ruangrapat" onclick="toggleChip(this,'on-cyan')">🏢 Ruang Rapat</div>
+              <div class="chip" data-val="playarea" onclick="toggleChip(this,'on')">🎪 Play Area Anak</div>
+              <div class="chip" data-val="petfriendly" onclick="toggleChip(this,'on')">🐾 Pet Friendly</div>
+            </div>
+          </div>
+
+          <div class="fc-divider"></div>
+
+          <!-- INFO TAMBAHAN -->
+          <div class="form-group">
+            <label class="flbl"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Info Tambahan <span class="opt">kebijakan & extras</span></label>
+
+            <div class="section-tag red">📋 Kebijakan</div>
+            <div class="chips-grid" style="margin-bottom:14px">
+              <div class="chip" data-val="openbill" onclick="toggleChip(this,'on')">📄 Open Bill</div>
+              <div class="chip" data-val="nodresscode" onclick="toggleChip(this,'on')">👕 Bebas Dress Code</div>
+              <div class="chip" data-val="timelimit" onclick="toggleChip(this,'on-red')">⏱️ Ada Time Limit</div>
+              <div class="chip" data-val="minorder" onclick="toggleChip(this,'on-red')">☕ Ada Min. Order</div>
+            </div>
+
+            <div class="section-tag cyan">💻 Fasilitas Kerja Extras</div>
+            <div class="chips-grid" style="margin-bottom:14px">
+              <div class="chip" data-val="mezapanjang" onclick="toggleChip(this,'on')">🪵 Meja Panjang / Komunal</div>
+              <div class="chip" data-val="whiteboard" onclick="toggleChip(this,'on-cyan')">🖊️ Whiteboard</div>
+              <div class="chip" data-val="scanner" onclick="toggleChip(this,'on')">📠 Scanner</div>
+            </div>
+
+            <div class="section-tag orange">🎲 Hiburan</div>
+            <div class="chips-grid">
+              <div class="chip" data-val="boardgame" onclick="toggleChip(this,'on-orange')">🎲 Boardgame</div>
+              <div class="chip" data-val="livemusic" onclick="toggleChip(this,'on-orange')">🎸 Live Music</div>
+              <div class="chip" data-val="arcade" onclick="toggleChip(this,'on-orange')">🕹️ Mini Arcade / Games</div>
+            </div>
+          </div>
+
+          <div class="step-btns">
+            <button class="btn-prev" onclick="goStep(2)">← KEMBALI</button>
+            <button class="btn-next cyan" onclick="goStep(4)">LANGKAH BERIKUTNYA →</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 4: PARKIR ═══ -->
+    <div class="step-panel" id="panel-4">
+      <div class="form-card step-4">
+        <div class="fc-head">
+          <div class="fc-title"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg> PARKIR</div>
+          <div class="fc-step">// LANGKAH 4 dari 5</div>
+        </div>
+        <div class="fc-body">
+
+          <div class="form-group">
+            <div class="section-tag green">🚗 Parkir Mobil</div>
+            <div class="radio-group" id="parkMobilGroup">
+              <label class="radio-opt sel" onclick="selectRadio(this,'parkMobilGroup','sel')"><input type="radio" name="mobil" value="free" checked> ✓ Ada — Gratis</label>
+              <label class="radio-opt" onclick="selectRadio(this,'parkMobilGroup','sel-orange')"><input type="radio" name="mobil" value="paid"> 💳 Ada — Berbayar</label>
+              <label class="radio-opt" onclick="selectRadio(this,'parkMobilGroup','sel-red')"><input type="radio" name="mobil" value="none"> ✕ Tidak Ada</label>
+              <label class="radio-opt" onclick="selectRadio(this,'parkMobilGroup','sel')"><input type="radio" name="mobil" value="tepi"> 🛣️ Tepi Jalan</label>
+            </div>
+          </div>
+
+          <div class="fc-divider"></div>
+
+          <div class="form-group">
+            <div class="section-tag green">🛵 Parkir Motor</div>
+            <div class="radio-group" id="parkMotorGroup">
+              <label class="radio-opt sel" onclick="selectRadio(this,'parkMotorGroup','sel')"><input type="radio" name="motor" value="free" checked> ✓ Ada — Gratis</label>
+              <label class="radio-opt" onclick="selectRadio(this,'parkMotorGroup','sel-orange')"><input type="radio" name="motor" value="paid"> 💳 Ada — Berbayar</label>
+              <label class="radio-opt" onclick="selectRadio(this,'parkMotorGroup','sel-red')"><input type="radio" name="motor" value="none"> ✕ Tidak Ada</label>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:12px">
+            <label class="flbl-sm">Catatan Parkir <span class="opt">opsional</span></label>
+            <input class="finput" id="parkNote" placeholder="Contoh: Parkir luas, bisa menampung 20 mobil...">
+          </div>
+
+          <div class="step-btns">
+            <button class="btn-prev" onclick="goStep(3)">← KEMBALI</button>
+            <button class="btn-next" onclick="goStep(5)">LANGKAH BERIKUTNYA →</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 5: FOTO & SUBMITTER ═══ -->
+    <div class="step-panel" id="panel-5">
+      <div class="form-card step-5">
+        <div class="fc-head">
+          <div class="fc-title" style="color:var(--a2)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> FOTO & SUBMITTER</div>
+          <div class="fc-step">// LANGKAH 5 dari 5</div>
+        </div>
+        <div class="fc-body">
+
+          <div class="form-group">
+            <label class="flbl-lg" style="display:block;margin-bottom:8px">Foto Utama Kafe <span class="req">*</span></label>
+            <div class="photo-upload" id="photoMain" onclick="document.getElementById('photoMainInput').click()">
+              <img class="pu-preview" id="photoMainPreview">
+              <div id="photoMainPlaceholder">
+                <div class="pu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+                <div class="pu-title">UPLOAD FOTO UTAMA</div>
+                <div class="pu-sub">// JPG / PNG / WEBP — maks. 5MB</div>
+              </div>
+              <input type="file" class="pu-input" id="photoMainInput" accept="image/*" onchange="previewPhoto('Main')">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="flbl">Foto Tambahan <span class="opt">opsional — maks 4 foto</span></label>
+            <div class="pu-grid">
+              <div class="pu-small" id="photoS1">
+                <input type="file" class="pu-input" accept="image/*" onchange="previewSmall(this,'s1icon')">
+                <div id="s1icon" class="pu-small-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                <div class="pu-small-label">Foto Interior</div>
+              </div>
+              <div class="pu-small" id="photoS2">
+                <input type="file" class="pu-input" accept="image/*" onchange="previewSmall(this,'s2icon')">
+                <div id="s2icon" class="pu-small-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                <div class="pu-small-label">Foto Menu</div>
+              </div>
+              <div class="pu-small" id="photoS3">
+                <input type="file" class="pu-input" accept="image/*" onchange="previewSmall(this,'s3icon')">
+                <div id="s3icon" class="pu-small-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                <div class="pu-small-label">Foto Eksterior</div>
+              </div>
+              <div class="pu-small" id="photoS4">
+                <input type="file" class="pu-input" accept="image/*" onchange="previewSmall(this,'s4icon')">
+                <div id="s4icon" class="pu-small-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                <div class="pu-small-label">Foto Lainnya</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-divider"></div>
+
+          <div class="form-group">
+            <label class="flbl">Deskripsi Singkat <span class="opt">opsional</span></label>
+            <textarea class="ftextarea" id="cafeDesc" placeholder="Ceritakan sedikit tentang kafe ini. Vibe-nya gimana, cocok buat apa, hal yang bikin unik..." oninput="syncPreview()"></textarea>
+          </div>
+
+          <div class="fg-row">
+            <div class="form-group">
+              <label class="flbl-lg">Nama / Nickname <span class="req">*</span></label>
+              <input class="finput" id="submitterName" placeholder="Nama kamu" oninput="updateChecklist()">
+            </div>
+            <div class="form-group">
+              <label class="flbl-sm">Instagram <span class="opt">opsional</span></label>
+              <input class="finput" id="submitterIG" placeholder="@username">
+            </div>
+          </div>
+
+          <div class="step-btns">
+            <button class="btn-prev" onclick="goStep(4)">← KEMBALI</button>
+          </div>
+
+          <button class="submit-btn" onclick="submitCafe()" id="submitBtn" disabled style="margin-top:16px">
+            ☕ SUBMIT KAFE
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STICKY SIDEBAR -->
+  <div class="sidebar-sticky">
+
+    <!-- STEP NAVIGATOR -->
+    <div class="sidebar-section">
+      <div class="ss-head">
+        <div class="ss-title">📋 Progress</div>
+        <div class="ss-sub">// Klik langkah untuk navigasi</div>
+      </div>
+      <div class="ss-body">
+        <div class="sb-steps">
+          <div class="sb-step active" id="sb-1" onclick="goStep(1)">
+            <div class="sb-step-num">1</div>
+            <div class="sb-step-info">
+              <div class="sb-step-lbl">Identitas</div>
+              <div class="sb-step-sub">Nama, area, jam buka</div>
+            </div>
+          </div>
+          <div class="sb-step" id="sb-2" onclick="goStep(2)">
+            <div class="sb-step-num">2</div>
+            <div class="sb-step-info">
+              <div class="sb-step-lbl">Harga</div>
+              <div class="sb-step-sub">Range harga & payment</div>
+            </div>
+          </div>
+          <div class="sb-step" id="sb-3" onclick="goStep(3)">
+            <div class="sb-step-num">3</div>
+            <div class="sb-step-info">
+              <div class="sb-step-lbl">Fasilitas</div>
+              <div class="sb-step-sub">Area, colokan, E-Menu</div>
+            </div>
+          </div>
+          <div class="sb-step" id="sb-4" onclick="goStep(4)">
+            <div class="sb-step-num">4</div>
+            <div class="sb-step-info">
+              <div class="sb-step-lbl">Parkir</div>
+              <div class="sb-step-sub">Mobil & motor</div>
+            </div>
+          </div>
+          <div class="sb-step" id="sb-5" onclick="goStep(5)">
+            <div class="sb-step-num">5</div>
+            <div class="sb-step-info">
+              <div class="sb-step-lbl">Foto & Submit</div>
+              <div class="sb-step-sub">Upload & kirim data</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLETENESS -->
+    <div class="sidebar-section">
+      <div class="ss-head">
+        <div class="ss-title"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Kelengkapan</div>
+        <div class="ss-sub">// Makin lengkap makin cepat verified</div>
+      </div>
+      <div class="ss-body">
+        <div style="display:flex;align-items:flex-end;gap:6px;margin-bottom:4px">
+          <div class="cb-pct" id="pctNum">0</div>
+          <div style="margin-bottom:10px"><span style="font-family:var(--fd);font-size:20px;color:var(--tx3)">%</span></div>
+        </div>
+        <div class="completeness-bar"><div class="cb-fill" id="cbFill" style="width:0%"></div></div>
+        <div class="cb-label" id="cbLabel">// ISI FIELD WAJIB DULU</div>
+        <div style="margin-top:16px" class="checklist" id="checklist">
+          <div class="cl-item" id="cl-name"><div class="cl-dot"></div>Nama kafe</div>
+          <div class="cl-item" id="cl-area"><div class="cl-dot"></div>Area / kecamatan</div>
+          <div class="cl-item" id="cl-addr"><div class="cl-dot"></div>Alamat lengkap</div>
+          <div class="cl-item" id="cl-hours"><div class="cl-dot"></div>Jam operasional</div>
+          <div class="cl-item" id="cl-price"><div class="cl-dot"></div>Range harga</div>
+          <div class="cl-item" id="cl-photo"><div class="cl-dot"></div>Foto utama</div>
+          <div class="cl-item" id="cl-submitter"><div class="cl-dot"></div>Nama submitter</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE PREVIEW -->
+    <div class="sidebar-section">
+      <div class="ss-head">
+        <div class="ss-title"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Preview Info</div>
+        <div class="ss-sub">// Live update dari form</div>
+      </div>
+      <div class="ss-body">
+        <div class="preview-row">
+          <span class="pr-label">NAMA</span>
+          <span class="pr-val accent" id="prevName">—</span>
+        </div>
+        <div class="preview-row">
+          <span class="pr-label">AREA</span>
+          <span class="pr-val" id="prevArea">—</span>
+        </div>
+        <div class="preview-row">
+          <span class="pr-label">JAM BUKA</span>
+          <span class="pr-val" id="prevHours">—</span>
+        </div>
+        <div class="preview-row">
+          <span class="pr-label">MAKANAN</span>
+          <span class="pr-val" id="prevFood">—</span>
+        </div>
+        <div class="preview-row">
+          <span class="pr-label">MINUMAN</span>
+          <span class="pr-val" id="prevDrink">—</span>
+        </div>
+        <div class="preview-row">
+          <span class="pr-label">PAYMENT</span>
+          <span class="pr-val cyan" id="prevPayment">Cash</span>
+        </div>
+        <div class="preview-row">
+          <span class="pr-label">E-MENU</span>
+          <span class="pr-val cyan" id="prevEmenu">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="sidebar-section">
+      <div class="ss-head"><div class="ss-title"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Tips Submit</div></div>
+      <div class="ss-body">
+        <div class="tip-item"><div class="tip-icon">📸</div><div class="tip-text">Foto dari angle yang jelas dan terang membantu verifikasi lebih cepat.</div></div>
+        <div class="tip-item"><div class="tip-icon">📍</div><div class="tip-text">Isi koordinat kalau bisa — biar langsung muncul di peta.</div></div>
+        <div class="tip-item"><div class="tip-icon">💰</div><div class="tip-text">Range harga adalah perkiraan, tidak harus tepat.</div></div>
+        <div class="tip-item" style="margin-bottom:0"><div class="tip-icon">🔗</div><div class="tip-text">Link E-Menu membantu pengunjung lihat menu sebelum datang.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="sc-emoji"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+    <div class="sc-title">SUBMITTED!</div>
+    <div class="sc-msg" id="successMsg">Data kafe <strong style="color:var(--a)">—</strong> berhasil disubmit.<br>Tim kami akan review dalam 1–3 hari kerja.<br>Terima kasih sudah berkontribusi ke komunitas!</div>
+    <div class="sc-actions">
+      <a href="ngopi-malang.html" class="sc-btn primary">LIHAT SEMUA KAFE →</a>
+      <button class="sc-btn secondary" onclick="closeSuccess()">Tambah Kafe Lain</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+// ── STEP NAVIGATION ────────────────────────────
+let currentStep = 1;
+const totalSteps = 5;
+const visitedSteps = new Set([1]);
+
+function goStep(n) {
+  // Update panels
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + n).classList.add('active');
+
+  // Update top nav
+  document.querySelectorAll('.sn-item').forEach((el, i) => {
+    el.classList.remove('active','done');
+    const s = i + 1;
+    if (s === n) el.classList.add('active');
+    else if (visitedSteps.has(s) && s !== n) el.classList.add('done');
+  });
+
+  // Update sidebar steps
+  document.querySelectorAll('.sb-step').forEach((el, i) => {
+    el.classList.remove('active','done');
+    const s = i + 1;
+    if (s === n) el.classList.add('active');
+    else if (visitedSteps.has(s) && s !== n) el.classList.add('done');
+  });
+
+  visitedSteps.add(n);
+  currentStep = n;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ── SCHEDULE ──────────────────────────────────
+const DAYS = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+const DAYS_FULL = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+let schedules = [];
+let scheduleIdCounter = 0;
+
+function getUsedDays() {
+  const used = new Set();
+  schedules.forEach(s => s.days.forEach(d => used.add(d)));
+  return used;
+}
+
+function renderSchedules() {
+  const used = getUsedDays();
+  const container = document.getElementById('scheduleList');
+  container.innerHTML = '';
+  schedules.forEach((s, idx) => {
+    const row = document.createElement('div');
+    row.className = 'schedule-row';
+    row.innerHTML = `
+      <div class="schedule-row-top">
+        <span class="schedule-label">Jadwal ${idx + 1}</span>
+        ${schedules.length > 1
+          ? `<button class="schedule-remove" onclick="removeSchedule(${idx})" title="Hapus jadwal">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+             </button>` : ''}
+      </div>
+      <div class="schedule-days" id="days-${idx}">
+        ${DAYS.map((d, di) => {
+          const isActive = s.days.includes(di);
+          const isUsedElsewhere = used.has(di) && !isActive;
+          return `<span class="day-chip${isActive?' active':''}${isUsedElsewhere?' used':''}" onclick="toggleDay(${idx},${di})">${d}</span>`;
+        }).join('')}
+      </div>
+      ${!s.tutup ? `
+      <div class="schedule-times">
+        <input class="finput" type="time" value="${s.open||'09:00'}" onchange="updateScheduleTime(${idx},'open',this.value)">
+        <div class="schedule-sep">—</div>
+        <input class="finput" type="time" value="${s.close||'21:00'}" onchange="updateScheduleTime(${idx},'close',this.value)">
+        <div style="width:8px"></div>
+      </div>` : ''}
+      <label class="schedule-tutup${s.tutup?' checked':''}">
+        <input type="checkbox" ${s.tutup?'checked':''} onchange="toggleTutup(${idx},this.checked)"> Tutup
+      </label>
+    `;
+    container.appendChild(row);
+  });
+  updateChecklist();
+}
+
+function addSchedule() {
+  schedules.push({ id: scheduleIdCounter++, days: [], open: '09:00', close: '21:00', tutup: false });
+  renderSchedules();
+}
+
+function removeSchedule(idx) {
+  schedules.splice(idx, 1);
+  renderSchedules();
+}
+
+function toggleDay(schedIdx, dayIdx) {
+  const s = schedules[schedIdx];
+  const used = getUsedDays();
+  if (s.days.includes(dayIdx)) {
+    s.days = s.days.filter(d => d !== dayIdx);
+  } else {
+    if (!used.has(dayIdx)) s.days.push(dayIdx);
+    else { showToast('Hari sudah ada di jadwal lain','err'); return; }
+  }
+  renderSchedules();
+  syncPreview();
+}
+
+function updateScheduleTime(idx, key, val) {
+  schedules[idx][key] = val;
+  syncPreview();
+}
+
+function toggleTutup(idx, checked) {
+  schedules[idx].tutup = checked;
+  renderSchedules();
+  syncPreview();
+}
+
+function getScheduleSummary() {
+  if (!schedules.length) return '—';
+  const lines = schedules.map(s => {
+    if (!s.days.length) return null;
+    const dayStr = s.days.sort((a,b)=>a-b).map(d=>DAYS[d]).join(',');
+    return s.tutup ? `${dayStr}: Tutup` : `${dayStr}: ${s.open}–${s.close}`;
+  }).filter(Boolean);
+  return lines.join(' | ') || '—';
+}
+
+// ── CHIPS ─────────────────────────────────────
+function toggleChip(el, cls) {
+  if (el.classList.contains(cls)) el.classList.remove(cls);
+  else el.classList.add(cls);
+  syncPreview();
+}
+
+function toggleChipEmenu(el, cls) {
+  // Toggle the chip
+  if (el.classList.contains(cls)) el.classList.remove(cls);
+  else el.classList.add(cls);
+  // Show link field if QR or App is selected
+  const emenuChips = document.querySelectorAll('#panel-3 .chips-grid .chip[data-val="qr"], #panel-3 .chips-grid .chip[data-val="app"]');
+  const anyActive = [...emenuChips].some(c => c.classList.contains('on-cyan'));
+  document.getElementById('emenuLinkWrap').style.display = anyActive ? 'block' : 'none';
+  syncPreview();
+}
+
+function selectRadio(el, groupId, cls) {
+  const group = document.getElementById(groupId);
+  if (!group) return;
+  group.querySelectorAll('.radio-opt').forEach(o => {
+    o.classList.remove('sel','sel-red','sel-orange');
+    o.querySelector('input').checked = false;
+  });
+  el.classList.add(cls);
+  el.querySelector('input').checked = true;
+  syncPreview();
+}
+
+function selectOutlet(el) {
+  document.querySelectorAll('#outletGroup .outlet-opt').forEach(o => {
+    o.classList.remove('sel','sel-red');
+  });
+  el.querySelector('input').checked = true;
+  el.classList.add(el.querySelector('input').value === 'none' ? 'sel-red' : 'sel');
+  syncPreview();
+}
+
+function toggleTax(el, type) {
+  const isOn = el.classList.contains('on-orange');
+  el.classList.toggle('on-orange', !isOn);
+
+  const scWrap = document.getElementById('taxScWrap');
+  const ppnWrap = document.getElementById('taxPpnWrap');
+  const prevWrap = document.getElementById('taxPreviewWrap');
+
+  const scOn = document.querySelector('#taxChips .chip[data-val="sc"]').classList.contains('on-orange');
+  const ppnOn = document.querySelector('#taxChips .chip[data-val="ppn"]').classList.contains('on-orange');
+
+  scWrap.style.display = scOn ? 'block' : 'none';
+  ppnWrap.style.display = ppnOn ? 'block' : 'none';
+  prevWrap.style.display = (scOn || ppnOn) ? 'block' : 'none';
+}
+
+// ── PREVIEW SYNC ──────────────────────────────
+function syncPreview() {
+  document.getElementById('prevName').textContent = document.getElementById('cafeName').value || '—';
+  const areaEl = document.getElementById('cafeArea');
+  document.getElementById('prevArea').textContent = areaEl.options[areaEl.selectedIndex]?.text || '—';
+
+  document.getElementById('prevHours').textContent = getScheduleSummary ? getScheduleSummary() : '—';
+
+  const fMin = document.getElementById('foodMin').value;
+  const fMax = document.getElementById('foodMax').value;
+  let foodStr = '—';
+  if (fMin && fMax) foodStr = 'Rp' + Number(fMin).toLocaleString('id') + ' – ' + Number(fMax).toLocaleString('id');
+  else if (fMin) foodStr = 'mulai Rp' + Number(fMin).toLocaleString('id');
+  document.getElementById('prevFood').textContent = foodStr;
+
+  const dMin = document.getElementById('drinkMin').value;
+  const dMax = document.getElementById('drinkMax').value;
+  let drinkStr = '—';
+  if (dMin && dMax) drinkStr = 'Rp' + Number(dMin).toLocaleString('id') + ' – ' + Number(dMax).toLocaleString('id');
+  else if (dMin) drinkStr = 'mulai Rp' + Number(dMin).toLocaleString('id');
+  document.getElementById('prevDrink').textContent = drinkStr;
+
+  const payChips = [...document.querySelectorAll('#paymentChips .chip')].filter(c =>
+    c.classList.contains('on') || c.classList.contains('on-cyan')
+  ).map(c => c.dataset.val).join(', ');
+  document.getElementById('prevPayment').textContent = payChips || '—';
+
+  // E-Menu preview
+  const emenuLink = document.getElementById('emenuLink').value.trim();
+  const emenuQR = document.querySelector('.chip[data-val="qr"]')?.classList.contains('on-cyan');
+  const emenuApp = document.querySelector('.chip[data-val="app"]')?.classList.contains('on-cyan');
+  let emenuStr = '—';
+  if (emenuLink) emenuStr = emenuLink;
+  else if (emenuQR && emenuApp) emenuStr = 'QR + App';
+  else if (emenuQR) emenuStr = 'QR Code';
+  else if (emenuApp) emenuStr = 'App/Web';
+  document.getElementById('prevEmenu').textContent = emenuStr;
+
+  updateChecklist();
+}
+
+// ── CHECKLIST ─────────────────────────────────
+function updateChecklist() {
+  const checks = {
+    'cl-name': document.getElementById('cafeName').value.trim().length > 0,
+    'cl-area': document.getElementById('cafeArea').value !== '',
+    'cl-addr': document.getElementById('cafeAddr').value.trim().length > 0,
+    'cl-hours': schedules && schedules.some(s => s.days.length > 0 && (s.tutup || (s.open && s.close))),
+    'cl-price': document.getElementById('foodMin').value || document.getElementById('drinkMin').value,
+    'cl-photo': document.getElementById('photoMainPreview').style.display === 'block',
+    'cl-submitter': document.getElementById('submitterName').value.trim().length > 0,
+  };
+  let done = 0;
+  for (const [id, ok] of Object.entries(checks)) {
+    const el = document.getElementById(id);
+    if (ok) { el.classList.add('done'); done++; }
+    else { el.classList.remove('done'); }
+  }
+  const pct = Math.round((done / 7) * 100);
+  document.getElementById('pctNum').textContent = pct;
+  document.getElementById('cbFill').style.width = pct + '%';
+  const labels = ['// MULAI ISI DATA KAFE', '// HAMPIR SETENGAH JALAN', '// LEBIH DARI SETENGAH!', '// TINGGAL SEDIKIT LAGI', '// SIAP DISUBMIT! ✓'];
+  const idx = pct < 20 ? 0 : pct < 45 ? 1 : pct < 70 ? 2 : pct < 100 ? 3 : 4;
+  document.getElementById('cbLabel').textContent = labels[idx];
+  const required = checks['cl-name'] && checks['cl-area'] && checks['cl-addr'] && checks['cl-submitter'];
+  document.getElementById('submitBtn').disabled = !required;
+}
+
+// ── PHOTO UPLOAD ──────────────────────────────
+function previewPhoto(suffix) {
+  const input = document.getElementById('photo' + suffix + 'Input');
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const preview = document.getElementById('photo' + suffix + 'Preview');
+    const placeholder = document.getElementById('photo' + suffix + 'Placeholder');
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+    document.getElementById('photo' + suffix).classList.add('has-file');
+    updateChecklist();
+  };
+  reader.readAsDataURL(file);
+}
+
+function previewSmall(input, iconId) {
+  const file = input.files[0];
+  if (!file) return;
+  document.getElementById(iconId).innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  showToast('📸 Foto ditambahkan', 'ok');
+}
+
+// ── SUBMIT ────────────────────────────────────
+function submitCafe() {
+  const name = document.getElementById('cafeName').value.trim();
+  const area = document.getElementById('cafeArea').value;
+  const addr = document.getElementById('cafeAddr').value.trim();
+  const submitter = document.getElementById('submitterName').value.trim();
+  if (!name || !area || !addr || !submitter) { showToast('Isi semua field wajib dulu ya!', 'err'); return; }
+  document.getElementById('successMsg').innerHTML =
+    'Data kafe <strong style="color:var(--a)">' + name + '</strong> dari area <strong>' + area + '</strong> berhasil disubmit.<br>' +
+    'Tim kami akan review dalam 1–3 hari kerja.<br>Terima kasih, <strong>' + submitter + '</strong>!';
+  document.getElementById('successOverlay').classList.add('show');
+}
+
+function closeSuccess() {
+  document.getElementById('successOverlay').classList.remove('show');
+  document.getElementById('cafeName').value = '';
+  document.getElementById('cafeArea').value = '';
+  document.getElementById('cafeAddr').value = '';
+  document.getElementById('submitterName').value = '';
+  syncPreview();
+  goStep(1);
+}
+
+// ── TOAST ─────────────────────────────────────
+function showToast(msg, type) {
+  const w = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = '<span>' + (type==='ok'?'✓':'⚠') + '</span><span>' + msg + '</span>';
+  w.appendChild(t);
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 3000);
+}
+
+// ── THEME ─────────────────────────────────────
+function toggleTheme() {
+  const h = document.documentElement, b = document.getElementById('themeBtn');
+  if (h.getAttribute('data-theme') === 'dark') { h.setAttribute('data-theme','light'); b.textContent='☀️'; }
+  else { h.setAttribute('data-theme','dark'); b.textContent='🌙'; }
+}
+
+// Init
+addSchedule();
+syncPreview();
+</script>
+</body>
+</html>
